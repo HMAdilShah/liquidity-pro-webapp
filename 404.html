@@ -293,15 +293,15 @@
         var regs = await navigator.serviceWorker.getRegistrations();
         for (var i = 0; i < regs.length; i += 1) {
           var script = (regs[i].active && regs[i].active.scriptURL) || (regs[i].installing && regs[i].installing.scriptURL) || "";
-          if (script.indexOf("sw.v7.js") === -1) {
+          if (script.indexOf("sw.v8.js") === -1) {
             await regs[i].unregister();
           }
         }
-        var registration = await navigator.serviceWorker.register("sw.v7.js", { type: "module", scope: "./" });
+        var registration = await navigator.serviceWorker.register("sw.v8.js", { type: "module", scope: "./" });
         await navigator.serviceWorker.ready;
         if (!navigator.serviceWorker.controller) {
-          if (!sessionStorage.getItem("liquiditypro-sw-v7")) {
-            sessionStorage.setItem("liquiditypro-sw-v7", "1");
+          if (!sessionStorage.getItem("liquiditypro-sw-v8")) {
+            sessionStorage.setItem("liquiditypro-sw-v8", "1");
             location.reload();
             return;
           }
