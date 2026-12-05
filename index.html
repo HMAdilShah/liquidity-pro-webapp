@@ -258,17 +258,24 @@
         return;
       }
       try {
-        var registration = await navigator.serviceWorker.register("sw.js", { scope: "./" });
+        var regs = await navigator.serviceWorker.getRegistrations();
+        for (var i = 0; i < regs.length; i += 1) {
+          var script = (regs[i].active && regs[i].active.scriptURL) || (regs[i].installing && regs[i].installing.scriptURL) || "";
+          if (script.indexOf("sw.v4.js") === -1) {
+            await regs[i].unregister();
+          }
+        }
+        var registration = await navigator.serviceWorker.register("sw.v4.js", { type: "module", scope: "./" });
         await navigator.serviceWorker.ready;
         if (!navigator.serviceWorker.controller) {
-          if (!sessionStorage.getItem("liquiditypro-sw")) {
-            sessionStorage.setItem("liquiditypro-sw", "1");
+          if (!sessionStorage.getItem("liquiditypro-sw-v4")) {
+            sessionStorage.setItem("liquiditypro-sw-v4", "1");
             location.reload();
             return;
           }
         }
         if (registration && registration.active) {
-          // Worker claimed; Flutter can call /api next.
+          // v4 worker claimed; /api is local on Pages.
         }
       } catch (error) {}
       loadFlutter();
