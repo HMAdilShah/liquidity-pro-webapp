@@ -146,6 +146,7 @@
         } catch (error) {}
       },
       _lastPing: 0,
+      _candleTimer: null,
       configure: function (enabled, weekendSession, sound) {
         var message = {
           type: "configure",
@@ -158,17 +159,37 @@
         else if ("serviceWorker" in navigator) navigator.serviceWorker.ready.then(function (registration) {
           if (registration.active) registration.active.postMessage(message);
         });
+        this.armCandleChecks();
       },
-      ping: function () {
+      _postCheck: function () {
         if (!("serviceWorker" in navigator)) return;
-        var now = Date.now();
-        if (now - (window.liquidityAlerts._lastPing || 0) < 8000) return;
-        window.liquidityAlerts._lastPing = now;
         var controller = navigator.serviceWorker.controller;
         if (controller) controller.postMessage({ type: "check" });
         else navigator.serviceWorker.ready.then(function (registration) {
           if (registration.active) registration.active.postMessage({ type: "check" });
         });
+      },
+      forcePing: function () {
+        window.liquidityAlerts._lastPing = Date.now();
+        this._postCheck();
+      },
+      ping: function () {
+        if (!("serviceWorker" in navigator)) return;
+        var now = Date.now();
+        if (now - (window.liquidityAlerts._lastPing || 0) < 3500) return;
+        window.liquidityAlerts._lastPing = now;
+        this._postCheck();
+      },
+      armCandleChecks: function () {
+        // Extra check ~2s after each M15 close — when new ready setups usually appear.
+        if (this._candleTimer) clearTimeout(this._candleTimer);
+        var self = this;
+        var period = 15 * 60 * 1000;
+        var delay = period - (Date.now() % period) + 2000;
+        this._candleTimer = setTimeout(function () {
+          self.forcePing();
+          self.armCandleChecks();
+        }, delay);
       }
     };
     window.liquidityWatch = {
@@ -213,9 +234,11 @@
         }
         await this._armLock();
         this._ping();
+        if (window.liquidityAlerts && window.liquidityAlerts.forcePing) window.liquidityAlerts.forcePing();
+        if (window.liquidityAlerts && window.liquidityAlerts.armCandleChecks) window.liquidityAlerts.armCandleChecks();
         if (this._timer) clearInterval(this._timer);
         var self = this;
-        this._timer = setInterval(function () { self._ping(); }, 8000);
+        this._timer = setInterval(function () { self._ping(); }, 4000);
         return this.status();
       },
       stop: function () {
@@ -232,14 +255,23 @@
       }
     };
     document.addEventListener("visibilitychange", function () {
-      if (!window.liquidityWatch || !window.liquidityWatch._wanted) return;
-      if (document.visibilityState === "visible") window.liquidityWatch._armLock();
+      if (document.visibilityState === "visible") {
+        if (window.liquidityAlerts && window.liquidityAlerts.forcePing) window.liquidityAlerts.forcePing();
+        if (window.liquidityWatch && window.liquidityWatch._wanted) window.liquidityWatch._armLock();
+      }
+    });
+    window.addEventListener("focus", function () {
+      if (window.liquidityAlerts && window.liquidityAlerts.forcePing) window.liquidityAlerts.forcePing();
     });
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.addEventListener("message", function (event) {
         if (!event.data || event.data.type !== "play-alert") return;
         if (window.liquidityAlerts && window.liquidityAlerts.sound) {
           window.liquidityAlerts.sound(event.data.sound || "siren");
+          // Second pass so a missed first tone still wakes the desk.
+          setTimeout(function () {
+            window.liquidityAlerts.sound(event.data.sound || "siren");
+          }, 12000);
         }
       });
     }
@@ -261,21 +293,22 @@
         var regs = await navigator.serviceWorker.getRegistrations();
         for (var i = 0; i < regs.length; i += 1) {
           var script = (regs[i].active && regs[i].active.scriptURL) || (regs[i].installing && regs[i].installing.scriptURL) || "";
-          if (script.indexOf("sw.v6.js") === -1) {
+          if (script.indexOf("sw.v7.js") === -1) {
             await regs[i].unregister();
           }
         }
-        var registration = await navigator.serviceWorker.register("sw.v6.js", { type: "module", scope: "./" });
+        var registration = await navigator.serviceWorker.register("sw.v7.js", { type: "module", scope: "./" });
         await navigator.serviceWorker.ready;
         if (!navigator.serviceWorker.controller) {
-          if (!sessionStorage.getItem("liquiditypro-sw-v6")) {
-            sessionStorage.setItem("liquiditypro-sw-v6", "1");
+          if (!sessionStorage.getItem("liquiditypro-sw-v7")) {
+            sessionStorage.setItem("liquiditypro-sw-v7", "1");
             location.reload();
             return;
           }
         }
         if (registration && registration.active) {
-          // v6 worker claimed; Yahoo gate + local Pages API.
+          if (window.liquidityAlerts && window.liquidityAlerts.forcePing) window.liquidityAlerts.forcePing();
+          if (window.liquidityAlerts && window.liquidityAlerts.armCandleChecks) window.liquidityAlerts.armCandleChecks();
         }
       } catch (error) {}
       loadFlutter();
