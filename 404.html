@@ -261,21 +261,21 @@
         var regs = await navigator.serviceWorker.getRegistrations();
         for (var i = 0; i < regs.length; i += 1) {
           var script = (regs[i].active && regs[i].active.scriptURL) || (regs[i].installing && regs[i].installing.scriptURL) || "";
-          if (script.indexOf("sw.v5.js") === -1) {
+          if (script.indexOf("sw.v6.js") === -1) {
             await regs[i].unregister();
           }
         }
-        var registration = await navigator.serviceWorker.register("sw.v5.js", { type: "module", scope: "./" });
+        var registration = await navigator.serviceWorker.register("sw.v6.js", { type: "module", scope: "./" });
         await navigator.serviceWorker.ready;
         if (!navigator.serviceWorker.controller) {
-          if (!sessionStorage.getItem("liquiditypro-sw-v5")) {
-            sessionStorage.setItem("liquiditypro-sw-v5", "1");
+          if (!sessionStorage.getItem("liquiditypro-sw-v6")) {
+            sessionStorage.setItem("liquiditypro-sw-v6", "1");
             location.reload();
             return;
           }
         }
         if (registration && registration.active) {
-          // v5 worker claimed; /api is local on Pages and board cache is warming.
+          // v6 worker claimed; Yahoo gate + local Pages API.
         }
       } catch (error) {}
       loadFlutter();

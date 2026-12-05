@@ -1,4 +1,4 @@
-/* Legacy v4: unregister so sw.v5.js can take over. */
+/* Legacy v4: unregister so sw.v6.js can take over. */
 self.addEventListener("install", (event) => { event.waitUntil(self.skipWaiting()); });
 self.addEventListener("activate", (event) => {
   event.waitUntil((async () => {
