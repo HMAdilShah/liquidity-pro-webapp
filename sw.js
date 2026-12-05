@@ -1,5 +1,5 @@
+/* liquiditypro-sw v3 — Pages runs local observer; Grok uses hosted /api */
 const DB = "liquiditypro-alerts";
-const LIVE_API = "https://liquidity-pro-785a.apps.grok.bot";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(self.skipWaiting());
@@ -13,27 +13,35 @@ function isGitHubPages() {
   return String(self.location.hostname || "").endsWith("github.io");
 }
 
+function apiRequestFromEvent(event) {
+  const url = new URL(event.request.url);
+  const apiIndex = url.pathname.indexOf("/api/");
+  const apiPath = url.pathname.slice(apiIndex);
+  return new Request(`${url.origin}${apiPath}${url.search}`, {
+    method: event.request.method,
+    headers: event.request.headers,
+    body: event.request.method === "GET" || event.request.method === "HEAD" ? undefined : event.request.clone().body,
+  });
+}
+
+async function handlePagesApi(event) {
+  const request = apiRequestFromEvent(event);
+  const moduleUrl = new URL("./lib/observer.js", self.registration.scope).href;
+  const { handle } = await import(moduleUrl);
+  return handle(request);
+}
+
 // Chrome needs a fetch handler for installability.
-// On Grok hosting, /api goes to the real serverless Yahoo path (sharp, no third-party proxy).
-// On GitHub Pages, /api is forwarded to the live Grok API so desks/alerts stay on-time.
+// GitHub Pages: answer /api in-worker (same desks/alerts engine, no private Grok gate).
+// Grok hosting: pass /api to serverless Yahoo (sharp, no third-party relay).
 self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
-  const path = url.pathname;
-  const apiIndex = path.indexOf("/api/");
-  if (apiIndex !== -1) {
+  if (url.pathname.indexOf("/api/") !== -1) {
     if (isGitHubPages()) {
-      const apiPath = path.slice(apiIndex);
-      const target = `${LIVE_API}${apiPath}${url.search}`;
       event.respondWith(
-        fetch(target, {
-          method: event.request.method,
-          headers: { Accept: "application/json", "Content-Type": "application/json" },
-          body: event.request.method === "GET" || event.request.method === "HEAD" ? undefined : event.request.clone().body,
-          credentials: "omit",
-          cache: "no-store",
-        }).catch(
+        handlePagesApi(event).catch(
           () =>
-            new Response(JSON.stringify({ detail: "The live desk API could not be reached.", orders_sent: false }), {
+            new Response(JSON.stringify({ detail: "Prices could not be loaded on Pages. Hard-refresh and try again.", orders_sent: false }), {
               status: 502,
               headers: { "content-type": "application/json", "cache-control": "no-store" },
             }),
@@ -153,7 +161,7 @@ async function checkSignals() {
       silent: false,
       requireInteraction: true,
       vibrate: [300, 120, 300, 120, 300, 120, 600, 200, 600, 200, 600],
-      data: { url: "/", sound: config.sound || "siren" },
+      data: { url: self.registration.scope || "/", sound: config.sound || "siren" },
     });
   }
 }
