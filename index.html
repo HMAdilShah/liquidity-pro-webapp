@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="/liquidity-pro-webapp/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="LiquidityPro trading workstation">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="liquidity_pro">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>LiquidityPro</title>
+  <link rel="manifest" href="manifest.json">
+  <script src="lightweight-charts.standalone.production.js"></script>
+  <script src="chart_bridge.js"></script>
+</head>
+<body>
+  <script>
+    window.liquidityInstaller = {
+      prompt: null,
+      install: async function () {
+        if (window.matchMedia("(display-mode: standalone)").matches) {
+          return "LiquidityPro is already installed on this device.";
+        }
+        if (this.prompt) {
+          var prompt = this.prompt;
+          this.prompt = null;
+          await prompt.prompt();
+          var result = await prompt.userChoice;
+          return result.outcome === "accepted"
+            ? "LiquidityPro is being installed."
+            : "Installation was cancelled.";
+        }
+        return "In Chrome: open the menu (⋮) → Cast, save, and share → Install page…  Or look for the install icon in the address bar after you are signed in. On Safari Mac: File → Add to Dock.";
+      }
+    };
+    window.addEventListener("beforeinstallprompt", function (event) {
+      // Keep Chrome's address-bar install icon visible; still store the event for the Install button.
+      window.liquidityInstaller.prompt = event;
+    });
+    window.liquidityAlerts = {
+      permission: function () {
+        return ("Notification" in window) ? Notification.permission : "unsupported";
+      },
+      enable: async function () {
+        if (!("Notification" in window) || !("serviceWorker" in navigator)) return "unsupported";
+        var permission = await Notification.requestPermission();
+        var registration = await navigator.serviceWorker.ready;
+        if (permission === "granted" && registration.periodicSync) {
+          try {
+            await registration.periodicSync.register("signal-check", { minInterval: 15 * 60 * 1000 });
+          } catch (error) {}
+        }
+        if (permission === "granted") {
+          registration.showNotification("LiquidityPro alerts are on", {
+            body: "A new signal, with its stop and targets, is delivered even when this tab is closed.",
+            tag: "liquiditypro-enabled"
+          });
+        }
+        if (registration.active) registration.active.postMessage({ type: "check" });
+        return permission;
+      },
+      sound: function (name) {
+        var Context = window.AudioContext || window.webkitAudioContext;
+        if (!Context) return;
+        var audio = window.liquidityAlerts._audio || new Context();
+        window.liquidityAlerts._audio = audio;
+        if (audio.state === "suspended") audio.resume();
+        function tone(frequency, at, length, type, peak) {
+          var osc = audio.createOscillator();
+          var gain = audio.createGain();
+          osc.type = type || "sine";
+          osc.frequency.setValueAtTime(frequency, audio.currentTime + at);
+          gain.gain.setValueAtTime(0.0001, audio.currentTime + at);
+          gain.gain.exponentialRampToValueAtTime(peak || 0.08, audio.currentTime + at + 0.018);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + at + length);
+          osc.connect(gain);
+          gain.connect(audio.destination);
+          osc.start(audio.currentTime + at);
+          osc.stop(audio.currentTime + at + length + 0.02);
+        }
+        var choice = String(name || "siren");
+        if (choice === "bell") {
+          tone(880, 0, 0.55, "sine", 0.09);
+          tone(1760, 0, 0.32, "triangle", 0.025);
+          return;
+        }
+        if (choice === "rise") {
+          tone(523, 0, 0.14, "triangle", 0.07);
+          tone(659, 0.11, 0.14, "triangle", 0.07);
+          tone(784, 0.22, 0.26, "triangle", 0.08);
+          return;
+        }
+        if (choice === "knock") {
+          tone(196, 0, 0.07, "sine", 0.14);
+          tone(146, 0.16, 0.1, "sine", 0.11);
+          return;
+        }
+        if (choice === "calm") {
+          tone(392, 0, 0.42, "sine", 0.055);
+          tone(494, 0.1, 0.48, "sine", 0.04);
+          return;
+        }
+        if (choice === "chime") {
+          tone(784, 0, 0.2, "sine", 0.08);
+          tone(1175, 0.13, 0.32, "sine", 0.065);
+          return;
+        }
+        // siren: long airport / danger-style alarm (~12s)
+        for (var i = 0; i < 10; i += 1) {
+          var at = i * 1.15;
+          tone(880, at, 0.45, "square", 0.16);
+          tone(620, at + 0.48, 0.45, "square", 0.16);
+          tone(980, at + 0.08, 0.2, "sawtooth", 0.05);
+        }
+      },
+      notify: function (title, body, tag) {
+        if (!("Notification" in window) || Notification.permission !== "granted") return;
+        try {
+          new Notification(title || "Ready trade", {
+            body: body || "",
+            tag: tag || "liquiditypro-ready",
+            renotify: true,
+            requireInteraction: true
+          });
+        } catch (error) {}
+      },
+      _lastPing: 0,
+      configure: function (enabled, weekendSession, sound) {
+        var message = {
+          type: "configure",
+          enabled: String(enabled || "").split(",").filter(Boolean),
+          weekendSession: Boolean(weekendSession),
+          sound: String(sound || "siren")
+        };
+        var controller = navigator.serviceWorker && navigator.serviceWorker.controller;
+        if (controller) controller.postMessage(message);
+        else if ("serviceWorker" in navigator) navigator.serviceWorker.ready.then(function (registration) {
+          if (registration.active) registration.active.postMessage(message);
+        });
+      },
+      ping: function () {
+        if (!("serviceWorker" in navigator)) return;
+        var now = Date.now();
+        if (now - (window.liquidityAlerts._lastPing || 0) < 8000) return;
+        window.liquidityAlerts._lastPing = now;
+        var controller = navigator.serviceWorker.controller;
+        if (controller) controller.postMessage({ type: "check" });
+        else navigator.serviceWorker.ready.then(function (registration) {
+          if (registration.active) registration.active.postMessage({ type: "check" });
+        });
+      }
+    };
+    window.liquidityWatch = {
+      _lock: null,
+      _timer: null,
+      _wanted: false,
+      status: function () {
+        return {
+          wanted: Boolean(this._wanted),
+          awake: Boolean(this._lock),
+          visible: document.visibilityState === "visible",
+          standalone: window.matchMedia("(display-mode: standalone)").matches,
+          permission: ("Notification" in window) ? Notification.permission : "unsupported"
+        };
+      },
+      _ping: function () {
+        if (window.liquidityAlerts && window.liquidityAlerts.ping) window.liquidityAlerts.ping();
+      },
+      _armLock: async function () {
+        if (!this._wanted || !("wakeLock" in navigator) || document.visibilityState !== "visible") return;
+        try {
+          this._lock = await navigator.wakeLock.request("screen");
+          var self = this;
+          this._lock.addEventListener("release", function () {
+            self._lock = null;
+          });
+        } catch (error) {
+          this._lock = null;
+        }
+      },
+      start: async function () {
+        this._wanted = true;
+        if ("Notification" in window && Notification.permission === "default") {
+          try { await Notification.requestPermission(); } catch (error) {}
+        }
+        var Context = window.AudioContext || window.webkitAudioContext;
+        if (Context) {
+          window.liquidityAlerts._audio = window.liquidityAlerts._audio || new Context();
+          if (window.liquidityAlerts._audio.state === "suspended") {
+            try { await window.liquidityAlerts._audio.resume(); } catch (error) {}
+          }
+        }
+        await this._armLock();
+        this._ping();
+        if (this._timer) clearInterval(this._timer);
+        var self = this;
+        this._timer = setInterval(function () { self._ping(); }, 8000);
+        return this.status();
+      },
+      stop: function () {
+        this._wanted = false;
+        if (this._timer) {
+          clearInterval(this._timer);
+          this._timer = null;
+        }
+        if (this._lock) {
+          try { this._lock.release(); } catch (error) {}
+          this._lock = null;
+        }
+        return this.status();
+      }
+    };
+    document.addEventListener("visibilitychange", function () {
+      if (!window.liquidityWatch || !window.liquidityWatch._wanted) return;
+      if (document.visibilityState === "visible") window.liquidityWatch._armLock();
+    });
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.addEventListener("message", function (event) {
+        if (!event.data || event.data.type !== "play-alert") return;
+        if (window.liquidityAlerts && window.liquidityAlerts.sound) {
+          window.liquidityAlerts.sound(event.data.sound || "siren");
+        }
+      });
+    }
+
+    function loadFlutter() {
+      var script = document.createElement("script");
+      script.src = "flutter_bootstrap.js";
+      script.async = true;
+      document.body.appendChild(script);
+    }
+
+    // Wait for the API service worker before Flutter starts, so /api/* works on GitHub Pages.
+    (async function boot() {
+      if (!("serviceWorker" in navigator)) {
+        loadFlutter();
+        return;
+      }
+      try {
+        var registration = await navigator.serviceWorker.register("sw.js", { scope: "./" });
+        await navigator.serviceWorker.ready;
+        if (!navigator.serviceWorker.controller) {
+          if (!sessionStorage.getItem("liquiditypro-sw")) {
+            sessionStorage.setItem("liquiditypro-sw", "1");
+            location.reload();
+            return;
+          }
+        }
+        if (registration && registration.active) {
+          // Worker claimed; Flutter can call /api next.
+        }
+      } catch (error) {}
+      loadFlutter();
+    })();
+  </script>
+</body>
+</html>
