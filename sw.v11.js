@@ -132,9 +132,31 @@ function isReadyNow(alert, config) {
 
 async function tellClientsToPlay(sound) {
   const clients = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
-  for (const client of clients) {
-    client.postMessage({ type: "play-alert", sound: sound || "siren" });
-  }
+  if (!clients.length) return;
+  // One tab owns the siren — focused, else visible, else first window.
+  const target =
+    clients.find((client) => client.focused) ||
+    clients.find((client) => client.visibilityState === "visible") ||
+    clients[0];
+  target.postMessage({ type: "play-alert", sound: sound || "siren" });
+}
+
+async function mergeDismissed(idOrIds) {
+  const ids = (Array.isArray(idOrIds) ? idOrIds : [idOrIds]).filter(Boolean);
+  if (!ids.length) return;
+  const db = await openStore();
+  const previous = (await read(db, "meta", "config")) || {
+    enabled: ["liquidity", "price", "swing", "breakout", "position"],
+    weekendSession: true,
+    sound: "siren",
+    dismissed: [],
+  };
+  const dismissed = new Set(Array.isArray(previous.dismissed) ? previous.dismissed : []);
+  for (const id of ids) dismissed.add(id);
+  let list = [...dismissed];
+  if (list.length > 200) list = list.slice(-120);
+  await write(db, "meta", "config", { ...previous, dismissed: list });
+  for (const id of ids) await write(db, "seen", id, Date.now() + 365 * 24 * 60 * 60 * 1000);
 }
 
 function apiUrl(path) {
@@ -261,20 +283,8 @@ self.addEventListener("message", (event) => {
     return;
   }
   if (event.data && event.data.type === "dismiss") {
-    event.waitUntil(
-      (async () => {
-        const db = await openStore();
-        const previous = (await read(db, "meta", "config")) || {
-          enabled: ["liquidity", "price", "swing", "breakout", "position"],
-          weekendSession: true,
-          sound: "siren",
-          dismissed: [],
-        };
-        const ids = Array.isArray(event.data.ids) ? event.data.ids.filter(Boolean) : [];
-        await write(db, "meta", "config", { ...previous, dismissed: ids });
-        for (const id of ids) await write(db, "seen", id, Date.now() + 365 * 24 * 60 * 60 * 1000);
-      })(),
-    );
+    // Always union — never replace — so a late Flutter sync cannot wipe a click dismiss.
+    event.waitUntil(mergeDismissed(event.data.ids));
     return;
   }
   if (event.data && event.data.type === "check") event.waitUntil(runCheckSignals());
@@ -287,27 +297,18 @@ async function tellClientsDismissed(id) {
   }
 }
 
+async function silenceNotification(id) {
+  if (!id || id === "liquiditypro-enabled") return;
+  await mergeDismissed(id);
+  await tellClientsDismissed(id);
+}
+
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
   event.waitUntil(
     (async () => {
       const id = event.notification.tag || (event.notification.data && event.notification.data.id);
-      if (id && id !== "liquiditypro-enabled") {
-        const db = await openStore();
-        const previous = (await read(db, "meta", "config")) || {
-          enabled: ["liquidity", "price", "swing", "breakout", "position"],
-          weekendSession: true,
-          sound: "siren",
-          dismissed: [],
-        };
-        const dismissed = new Set(Array.isArray(previous.dismissed) ? previous.dismissed : []);
-        dismissed.add(id);
-        let list = [...dismissed];
-        if (list.length > 200) list = list.slice(-120);
-        await write(db, "meta", "config", { ...previous, dismissed: list });
-        await write(db, "seen", id, Date.now() + 365 * 24 * 60 * 60 * 1000);
-        await tellClientsDismissed(id);
-      }
+      await silenceNotification(id);
       const clients = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
       if (clients.length) {
         await clients[0].focus();
@@ -318,4 +319,9 @@ self.addEventListener("notificationclick", (event) => {
       }
     })(),
   );
+});
+
+self.addEventListener("notificationclose", (event) => {
+  const id = event.notification.tag || (event.notification.data && event.notification.data.id);
+  event.waitUntil(silenceNotification(id));
 });
