@@ -82156,7 +82156,7 @@ n=s==null?l:B.d.eQ(s)
 if(n==null)n=0
 if(o>0&&p===0&&q>0)return"Quotes are still catching up ("+q+" of "+o+" pairs unavailable). Ready tickets appear when a setup clears the accuracy gates."
 if(n>0){s=n===1?"":"s"
-return k+n+" setup"+s+" sat behind accuracy gates (win-rate or expectancy). Open a desk to see which pairs were held back."}if(q>0){s=q===1?"":"s"
+return k+n+" setup"+s+" sat behind accuracy gates (sample, win-rate 58%+/62%, RR, risk, quote, or expectancy). Open a desk to see which pairs were held back."}if(q>0){s=q===1?"":"s"
 return k+q+" pair"+s+" still catching quotes; others have no setup that clears the gates."}return"No fresh trade is ready to place for the active desks and session."},
 adx(){var s,r,q,p,o,n,m,l,k,j,i,h,g=this.dx
 if(g.a===0)return
