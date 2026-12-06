@@ -221,13 +221,15 @@ async function checkSignals() {
     const due = last == null || (typeof last === "number" && Date.now() - last >= nagMs) || last === true;
     if (!due) continue;
     await write(db, "seen", alert.id, Date.now());
+    const trust = alert.trust_short || alert.trust_label || "";
     const title = `${alert.action || "Plan"} ${alert.instrument_id || ""}`.trim();
-    const body = `Appeared ${alert.appeared_label || ""}. Entry ${alert.entry}  SL ${alert.stop}${percent(alert.stop, alert.entry)}  TP1 ${alert.tp1}${percent(alert.tp1, alert.entry)}  TP2 ${alert.tp2}${percent(alert.tp2, alert.entry)}  TP3 ${alert.tp3}${percent(alert.tp3, alert.entry)}`;
+    const trustLine = trust ? `${trust}${alert.desk ? ` · ${alert.desk}` : ""}. ` : (alert.desk ? `${alert.desk}. ` : "");
+    const body = `${trustLine}Appeared ${alert.appeared_label || ""}. Entry ${alert.entry}  SL ${alert.stop}${percent(alert.stop, alert.entry)}  TP1 ${alert.tp1}${percent(alert.tp1, alert.entry)}  TP2 ${alert.tp2}${percent(alert.tp2, alert.entry)}  TP3 ${alert.tp3}${percent(alert.tp3, alert.entry)}`;
     const sound = config.sound || "siren";
     // Keep siren + OS notice until the ticket is placed, rejected, or cleared.
     // One owner path: SW plays (immediate + 12s echo). Clients must not add another echo.
     await tellClientsToPlay(sound);
-    await self.registration.showNotification(`Ready ${title}`, {
+    await self.registration.showNotification(`Ready ${title}${trust ? ` · ${trust}` : ""}`, {
       body,
       tag: alert.id,
       renotify: true,
