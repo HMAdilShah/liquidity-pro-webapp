@@ -306,15 +306,15 @@
         var regs = await navigator.serviceWorker.getRegistrations();
         for (var i = 0; i < regs.length; i += 1) {
           var script = (regs[i].active && regs[i].active.scriptURL) || (regs[i].installing && regs[i].installing.scriptURL) || "";
-          if (script.indexOf("sw.v10.js") === -1) {
+          if (script.indexOf("sw.v11.js") === -1) {
             await regs[i].unregister();
           }
         }
-        var registration = await navigator.serviceWorker.register("sw.v10.js", { type: "module", scope: "./" });
+        var registration = await navigator.serviceWorker.register("sw.v11.js", { type: "module", scope: "./" });
         await navigator.serviceWorker.ready;
         if (!navigator.serviceWorker.controller) {
-          if (!sessionStorage.getItem("liquiditypro-sw-v10")) {
-            sessionStorage.setItem("liquiditypro-sw-v10", "1");
+          if (!sessionStorage.getItem("liquiditypro-sw-v11")) {
+            sessionStorage.setItem("liquiditypro-sw-v11", "1");
             location.reload();
             return;
           }
