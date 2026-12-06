@@ -146,7 +146,7 @@ async function mergeDismissed(idOrIds) {
   if (!ids.length) return;
   const db = await openStore();
   const previous = (await read(db, "meta", "config")) || {
-    enabled: ["liquidity", "price", "swing", "breakout", "position"],
+    enabled: ["liquidity", "price", "swing", "breakout", "trendline", "position"],
     weekendSession: true,
     sound: "siren",
     dismissed: [],
@@ -175,7 +175,7 @@ async function checkSignals() {
   const alerts = data.alerts || [];
   const db = await openStore();
   const config = (await read(db, "meta", "config")) || {
-    enabled: ["liquidity", "price", "swing", "breakout", "position"],
+    enabled: ["liquidity", "price", "swing", "breakout", "trendline", "position"],
     weekendSession: true,
     sound: "siren",
     dismissed: [],
