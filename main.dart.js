@@ -83278,7 +83278,7 @@ n=s==null?l:B.d.dG(s)
 if(n==null)n=0
 if(o>0&&p===0&&q>0)return"Quotes are still catching up ("+q+" of "+o+" pairs unavailable). Ready tickets appear when a setup clears the accuracy gates."
 if(n>0){s=n===1?"":"s"
-return k+n+" setup"+s+" sat behind accuracy gates (sample, win-rate, recent form, RR \u2265 1.30, risk, live quote, profit factor, TP1 rate, freshness, or expectancy). Open a desk to see which pairs were held back."}if(q>0){s=q===1?"":"s"
+return k+n+" setup"+s+" sat behind accuracy gates (sample, win-rate, recent form, RR \u2265 1.35, risk, live quote, profit factor, TP1 rate, freshness, or expectancy). Open a desk to see which pairs were held back."}if(q>0){s=q===1?"":"s"
 return k+q+" pair"+s+" still catching quotes; others have no setup that clears the gates."}return"No fresh trade is ready to place for the active desks and session."},
 adX(){var s,r,q,p,o,n,m,l,k,j,i,h,g=this.dx
 if(g.a===0)return
@@ -83640,9 +83640,10 @@ pj(a,b,c){var s=null,r=A.ai(a,s,s,s,A.dy(s,s,c,s,s,s,s,s,s,s,s,12,s,s,B.an,s,s,!
 return A.bO(A.b([r,A.ai(A.cX(b==null?0:b),s,s,s,B.A6,s,s)],t.p),B.E,B.r,B.w)},
 rX(a,b,c,d,e){var s=null,r=b==null?s:new A.aiW(this,a,b),q=A.df(10),p=A.k1(d.jM(0.7),1),o=A.ai(a,s,s,s,A.dy(s,s,d,s,s,s,s,s,s,s,s,s,s,s,B.an,s,s,!0,s,s,s,s,s,s,s,s),s,s),n=A.ai(A.cX(b),s,s,s,B.id,s,s),m=a==="Entry"?"Tap to copy":this.nr(b,c,e)
 return A.m2(!1,s,!0,A.fX(A.bO(A.b([o,B.as,n,A.ai(m,s,s,s,A.dy(s,s,B.c.b5(this.nr(b,c,e),"Win")?B.b9:d,s,s,s,s,s,s,s,s,s,s,s,s,s,s,!0,s,s,s,s,s,s,s,s),s,s)],t.p),B.E,B.r,B.w),B.v,s,s,new A.cO(B.eo,s,p,q,s,s,B.al),s,s,B.FC,148),s,!0,s,s,s,s,s,s,s,s,r,s,s,s,s)},
-t8(a){if(a==="trendline")return 0.64
-if(a==="breakout")return 0.62
-return 0.6},
+t8(a){if(a==="trendline")return 0.68
+if(a==="breakout")return 0.65
+if(a==="price")return 0.62
+return 0.62},
 afZ(a){var s,r,q,p,o,n,m=null,l=this.r,k=l==null?m:l.h(0,"strategies")
 if(!t.j.b(k))return m
 for(l=J.nC(k,t.f),s=J.bk(l.a),l=l.$ti,r=new A.fL(s,l.i("fL<1>")),l=l.c,q=t.N,p=t.z;r.t();){o=l.a(s.gL()).d6(0,q,p)
@@ -83672,7 +83673,7 @@ if(m==null){l=e.r
 m=l==null?d:l.h(0,b)}k=q?d:n.h(0,"wins")
 j=q?d:n.h(0,a)
 q=t.p
-l=A.b([B.Vf,B.as,A.ai("Closed track-record results so far on watched Exness-listed symbols. Ready tickets need "+B.d.aK(e.t8(c)*100)+"%+ (Breakout "+B.d.aK(e.t8("breakout")*100)+"%+, Trendline "+B.d.aK(e.t8("trendline")*100)+"%+), recent form, live quote, RR \u2265 1.30, profit factor, TP1 rate, freshness, and expectancy.",d,d,d,B.Ab,d,d)],q)
+l=A.b([B.Vf,B.as,A.ai("Closed track-record results so far on watched Exness-listed symbols. Ready tickets need "+B.d.aK(e.t8(c)*100)+"%+ (Breakout "+B.d.aK(e.t8("breakout")*100)+"%+, Trendline "+B.d.aK(e.t8("trendline")*100)+"%+), recent form, live quote, RR \u2265 1.35, profit factor, TP1 rate, freshness, and expectancy.",d,d,d,B.Ab,d,d)],q)
 i=e.r
 if((i==null?d:i.h(0,"scoreboard_updated_at"))!=null)B.b.O(l,A.b([B.as,new A.dR(new A.aiL(e),d)],q))
 l.push(B.bk)
@@ -83708,9 +83709,9 @@ else p=q==null?a2:r-q
 o=a8.h(0,"total_win_rate")
 if(o==null)o=a8.h(0,"win_rate")
 n=a1.t8(a7)
-if(a7==="trendline")m=14
-else if(a7==="breakout")m=16
-else{a6=a7==="position"?10:14
+if(a7==="trendline")m=16
+else if(a7==="breakout")m=18
+else{a6=a7==="position"?12:16
 m=a6}a6=typeof o=="number"
 l=a6&&r>=m&&o>=n
 k=J.d(a8.h(0,"pending"),!0)
@@ -91349,7 +91350,7 @@ B.Q8=new A.iC("...",-1,"","","",-1,-1,"","...")
 B.zG=new A.fa(B.q)
 B.Qa=new A.pI(2,"moreButton")
 B.Qb=new A.pI(3,"drawerButton")
-B.Qc=new A.iE("RR \u2265 1.30","wait",null)
+B.Qc=new A.iE("RR \u2265 1.35","wait",null)
 B.Qd=new A.iE("UPDATE SL","wait",null)
 B.ck=new A.eC("")
 B.fl=new A.AZ(0,"butt")
