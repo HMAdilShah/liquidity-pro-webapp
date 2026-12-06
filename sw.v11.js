@@ -158,7 +158,12 @@ async function checkSignals() {
     sound: "siren",
     dismissed: [],
   };
-  const dismissed = new Set(Array.isArray(config.dismissed) ? config.dismissed : []);
+  let dismissedList = Array.isArray(config.dismissed) ? config.dismissed.filter(Boolean) : [];
+  if (dismissedList.length > 200) {
+    dismissedList = dismissedList.slice(-120);
+    await write(db, "meta", "config", { ...config, dismissed: dismissedList });
+  }
+  const dismissed = new Set(dismissedList);
   const visible = alerts.filter((alert) => isReadyNow(alert, config) && alert.id && !dismissed.has(alert.id));
   const seeded = await read(db, "meta", "seeded");
   if (!seeded) {
@@ -168,6 +173,7 @@ async function checkSignals() {
     return;
   }
   const nagMs = 18_000;
+  const liveIds = new Set(visible.map((alert) => alert.id));
   for (const alert of visible) {
     const last = await read(db, "seen", alert.id);
     const due = last == null || (typeof last === "number" && Date.now() - last >= nagMs) || last === true;
@@ -177,6 +183,7 @@ async function checkSignals() {
     const body = `Appeared ${alert.appeared_label || ""}. Entry ${alert.entry}  SL ${alert.stop}${percent(alert.stop, alert.entry)}  TP1 ${alert.tp1}${percent(alert.tp1, alert.entry)}  TP2 ${alert.tp2}${percent(alert.tp2, alert.entry)}  TP3 ${alert.tp3}${percent(alert.tp3, alert.entry)}`;
     const sound = config.sound || "siren";
     // Keep siren + OS notice until the ticket is placed, rejected, or cleared.
+    // One owner path: SW plays (immediate + 12s echo). Clients must not add another echo.
     await tellClientsToPlay(sound);
     await self.registration.showNotification(`Ready ${title}`, {
       body,
@@ -186,12 +193,31 @@ async function checkSignals() {
       requireInteraction: true,
       timestamp: Date.now(),
       vibrate: [400, 100, 400, 100, 400, 100, 700, 160, 700, 160, 700],
-      data: { url: self.registration.scope || "/", sound },
+      data: { url: self.registration.scope || "/", sound, id: alert.id },
     });
     setTimeout(() => {
       tellClientsToPlay(sound);
     }, 12000);
   }
+  // Drop stale seen markers that are no longer live and older than two days.
+  try {
+    const cutoff = Date.now() - 2 * 24 * 60 * 60 * 1000;
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction("seen", "readwrite");
+      const store = tx.objectStore("seen");
+      const req = store.openCursor();
+      req.onsuccess = () => {
+        const cursor = req.result;
+        if (!cursor) return;
+        const value = cursor.value;
+        const stamp = typeof value === "number" ? value : 0;
+        if (!liveIds.has(cursor.key) && stamp < cutoff) cursor.delete();
+        cursor.continue();
+      };
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+  } catch (_) {}
 }
 
 self.addEventListener("periodicsync", (event) => {
@@ -254,11 +280,18 @@ self.addEventListener("message", (event) => {
   if (event.data && event.data.type === "check") event.waitUntil(runCheckSignals());
 });
 
+async function tellClientsDismissed(id) {
+  const clients = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+  for (const client of clients) {
+    client.postMessage({ type: "dismissed", id });
+  }
+}
+
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
   event.waitUntil(
     (async () => {
-      const id = event.notification.tag;
+      const id = event.notification.tag || (event.notification.data && event.notification.data.id);
       if (id && id !== "liquiditypro-enabled") {
         const db = await openStore();
         const previous = (await read(db, "meta", "config")) || {
@@ -269,12 +302,20 @@ self.addEventListener("notificationclick", (event) => {
         };
         const dismissed = new Set(Array.isArray(previous.dismissed) ? previous.dismissed : []);
         dismissed.add(id);
-        await write(db, "meta", "config", { ...previous, dismissed: [...dismissed] });
+        let list = [...dismissed];
+        if (list.length > 200) list = list.slice(-120);
+        await write(db, "meta", "config", { ...previous, dismissed: list });
         await write(db, "seen", id, Date.now() + 365 * 24 * 60 * 60 * 1000);
+        await tellClientsDismissed(id);
       }
-      await self.clients.openWindow(
-        event.notification.data && event.notification.data.url ? event.notification.data.url : self.registration.scope || "/",
-      );
+      const clients = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+      if (clients.length) {
+        await clients[0].focus();
+      } else {
+        await self.clients.openWindow(
+          event.notification.data && event.notification.data.url ? event.notification.data.url : self.registration.scope || "/",
+        );
+      }
     })(),
   );
 });
