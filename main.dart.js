@@ -17095,7 +17095,7 @@ r.toString
 A.f4(r)
 q=a.h(0,"swipeEdge")
 q.toString
-return new A.kD(s,r,B.Eh[A.h0(q)])},
+return new A.kD(s,r,B.Eg[A.h0(q)])},
 xv:function xv(a,b){this.a=a
 this.b=b},
 kD:function kD(a,b,c){this.a=a
@@ -18489,7 +18489,7 @@ if(a.as!==q)return q?-1:1
 return 0},
 aup(a,b){var s=A.V(b).i("a8<1,cQ>")
 s=A.X(new A.a8(b,new A.TD(),s),s.i("ad.E"))
-return A.atX(!0,s,a,B.Ey,!0,B.BD,null)},
+return A.atX(!0,s,a,B.Ex,!0,B.BD,null)},
 ah2(a){var s
 try{a.cN()}catch(s){a.HF()}a.w=B.RK
 try{a.bd(A.aCl())}catch(s){}},
@@ -18979,7 +18979,7 @@ _.as=!0
 _.at=!1
 _.$ti=d},
 avi(a,b){var s
-if(a===b)return new A.CQ(B.EB)
+if(a===b)return new A.CQ(B.EA)
 s=A.c([],t.fJ)
 A.c1()
 a.kY(new A.Wi(b,A.ar(t.u),s))
@@ -23954,7 +23954,7 @@ EC(){var s=this.Q
 s===$&&A.a()
 return s},
 ri(a,b,c,d){var s,r,q,p
-if(a<0||b<0)return B.EI
+if(a<0||b<0)return B.EH
 s=this.a
 s===$&&A.a()
 s=s.a
@@ -23973,7 +23973,7 @@ l.push(new A.fR(n[0],n[1],n[2],n[3],B.ix[m]))}return l},
 dF(a){var s,r,q=this.a
 q===$&&A.a()
 s=q.a.getGlyphPositionAtCoordinate(a.a,a.b)
-r=B.Ej[J.av(s.affinity.value)]
+r=B.Ei[J.av(s.affinity.value)]
 return new A.aw(J.av(s.pos),r)},
 EF(a){var s=this.a
 s===$&&A.a()
@@ -24284,7 +24284,7 @@ A.lL.prototype={
 F(){return"CanvasKitVariant."+this.b}}
 A.Ur.prototype={
 gly(){var s=this.b,r=s==null?null:s.canvasKitVariant
-return A.aux(B.Eq,r==null?"auto":r)},
+return A.aux(B.Ep,r==null?"auto":r)},
 gMQ(){var s=this.b
 s=s==null?null:s.canvasKitForceCpuOnly
 return s==null?!1:s},
@@ -28529,7 +28529,7 @@ if(r.f!==B.lR){r.f=B.lR
 r.Jf()}}return r.d.a.S8(a)},
 Jf(){var s,r
 for(s=this.w,r=0;r<s.length;++r)s[r].$1(this.f)},
-S5(a){if(B.b.n(B.Eu,a))return this.f===B.eP
+S5(a){if(B.b.n(B.Et,a))return this.f===B.eP
 return!1}}
 A.U8.prototype={
 $0(){return new A.cw(Date.now(),0,!1)},
@@ -34566,7 +34566,7 @@ if(o>0)return s
 return null}}
 A.a6W.prototype={
 u(a,b){this.H9(b,0,b.length,!1)},
-aS(){this.H9(B.Ex,0,0,!0)}}
+aS(){this.H9(B.Ew,0,0,!0)}}
 A.aem.prototype={
 H9(a,b,c,d){var s=this.b.a9s(a,b,c,d)
 if(s!=null)this.a.eV(s,0,s.length,d)}}
@@ -39632,7 +39632,7 @@ n=o.e
 o=o.cx
 r=q.ga1U()
 q.a.toString
-return new A.ya(p,p,p,new A.ab9(),p,p,p,p,p,n,B.GD,p,p,p,B.EF,q.ga20(),o,p,B.Nc,s,p,r,p,p,B.m5,!1,!1,p,p,p,new A.mj(q,t.bT))},
+return new A.ya(p,p,p,new A.ab9(),p,p,p,p,p,n,B.GD,p,p,p,B.EE,q.ga20(),o,p,B.Nc,s,p,r,p,p,B.m5,!1,!1,p,p,p,new A.mj(q,t.bT))},
 L(a){var s,r=null,q=A.ma(!1,!1,this.Xo(a),r,r,r,r,!0,r,r,r,new A.aba(),r,r)
 this.a.toString
 s=this.d
@@ -39948,7 +39948,7 @@ A.qv.prototype={
 F(){return"_CornerId."+this.b}}
 A.jE.prototype={}
 A.pe.prototype={
-j4(){var s,r,q,p=this,o=A.aAZ(B.Es,new A.ZK(p,p.b.gaG().ah(0,p.a.gaG()))),n=p.a
+j4(){var s,r,q,p=this,o=A.aAZ(B.Er,new A.ZK(p,p.b.gaG().ah(0,p.a.gaG()))),n=p.a
 n.toString
 s=o.a
 r=p.mR(n,s)
@@ -42856,7 +42856,7 @@ return s.b}}
 A.hB.prototype={
 F(){return"_ListTileSlot."+this.b}}
 A.Lh.prototype={
-gSh(){return B.Ep},
+gSh(){return B.Eo},
 a7x(a){var s,r=this
 switch(a.a){case 0:s=r.d
 break
@@ -43543,7 +43543,7 @@ gh2(){return A.aD2()},
 AP(a,b,c,d,e,f){return A.atK(a,b,c,d,e,f)}}
 A.Fy.prototype={
 WJ(a){var s=t.Tr
-s=A.X(new A.a8(B.Er,new A.a_X(a),s),s.i("ad.E"))
+s=A.X(new A.a8(B.Eq,new A.a_X(a),s),s.i("ad.E"))
 return s},
 j(a,b){if(b==null)return!1
 if(this===b)return!0
@@ -48085,7 +48085,7 @@ Rb(a){var s=this.b,r=s.a.c.EF(a.ah(0,s.gfD()))
 if(r==null||s.gfD().j(0,B.i))return r
 return new A.mk(r.a.dT(s.gfD()),r.b,r.c)},
 ur(){var s,r,q=this.b,p=q.gfD()
-if(!isFinite(p.a)||!isFinite(p.b))return B.Ez
+if(!isFinite(p.a)||!isFinite(p.b))return B.Ey
 s=q.f
 if(s==null){s=q.a.c.ur()
 q.f=s}if(p.j(0,B.i))r=s
@@ -55442,7 +55442,7 @@ break
 case 1:return A.L(q,r)}})
 return A.M($async$z0,r)},
 ZD(a,b){var s,r,q,p
-if(a===b)return B.EE
+if(a===b)return B.ED
 s=A.c([],t.QP)
 if(a==null)s.push(b)
 else{r=B.b.hd(B.dA,a)
@@ -56751,7 +56751,7 @@ A.kE.prototype={}
 A.FW.prototype={
 jy(a,b){var s,r,q,p,o,n=$.a1.aj$.d.c
 if(n==null||n.e==null)return!1
-for(s=t.F,r=0;r<2;++r){q=B.Ev[r]
+for(s=t.F,r=0;r<2;++r){q=B.Eu[r]
 p=n.e
 p.toString
 o=A.agz(p,q,s)
@@ -60527,7 +60527,7 @@ j(a,b){var s=this
 if(b==null)return!1
 if(J.T(b)!==A.u(s))return!1
 return b instanceof A.fi&&b.a===s.a&&b.b==s.b&&b.d===s.d&&A.dm(null,null)},
-gt(a){return A.R(this.a,this.b,null,this.d,A.bP(B.EJ),B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a)},
+gt(a){return A.R(this.a,this.b,null,this.d,A.bP(B.EI),B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a,B.a)},
 k(a){return"IconData(U+"+B.c.qX(B.h.mh(this.a,16).toUpperCase(),5,"0")+")"}}
 A.mp.prototype={
 bz(a){return!this.w.j(0,a.w)},
@@ -61106,7 +61106,7 @@ h=r&&e
 c=r?e:c.CW
 if(c==null)c=B.dO
 r=r&&e
-g=new A.vz(b,s,q,p,m,o,n,a,h===!0,a0,a1,i,d,l,k,j,c,new A.tV(e),B.ED,r===!0)
+g=new A.vz(b,s,q,p,m,o,n,a,h===!0,a0,a1,i,d,l,k,j,c,new A.tV(e),B.EC,r===!0)
 if(!g.j(0,f.e))f.aa(new A.abv(f,g))},
 No(){if(this.d==null)this.ne()},
 Nq(){this.ne()},
@@ -61469,7 +61469,7 @@ r.J(0,s.Qu(null,l))
 l.a.toString
 q=r.a
 p=0
-for(;!1;++p){o=B.EG[p]
+for(;!1;++p){o=B.EF[p]
 n=l.c
 n.toString
 m=new A.fr(o.Bh(n),null,!0,B.jU,B.bl,new A.o0(new ($.Qr())(B.bl)),B.bl)
@@ -61825,7 +61825,7 @@ L(a){var s,r,q=this,p=null,o=q.ga0y(),n=A.oR(a),m=q.bm$,l=q.d
 l===$&&A.a()
 s=q.a.ay
 if(l.gbl()==null){r=q.gGk()
-r=J.p4(r.slice(0),A.V(r).c)}else r=B.EH
+r=J.p4(r.slice(0),A.V(r).c)}else r=B.EG
 return new A.mn(p,new A.cS(new A.a_A(q,a),A.vp(B.bL,new A.Cf(!1,A.ah6(A.ma(!0,p,A.a5Z(m,new A.pq(r,s,l)),p,p,p,q.y,!1,p,p,p,p,p,!0),n),p),o,q.ga0p(),p,p,o),p,t.w3),p)}}
 A.a_z.prototype={
 $1(a){var s=this.a.c
@@ -66849,7 +66849,7 @@ r.tP()
 return s.aL()},
 l(){var s,r,q,p,o=this
 for(s=o.b,r=s.length,q=o.gz3(),p=0;p<s.length;s.length===r||(0,A.v)(s),++p)s[p].K(q)
-o.b=B.EC
+o.b=B.EB
 o.y=!1
 o.dm()},
 cO(a,b){return a.km(b)},
@@ -69494,7 +69494,7 @@ return this.zP(s)?s:null},
 L(a){var s,r,q,p,o,n,m=this,l=null,k={}
 if(m.at&&m.d==null)return B.Af
 s=m.z
-if(s!=null&&m.d==null)return new A.dL(A.cj(A.c([B.Qr,B.ac,A.aA(s,l,l,l,l,l,l),B.b6,A.uv(!1,B.Q2,B.H,l,l,l,l,l,m.ga1R(),l,l)],t.p),B.N,B.t,B.c8),B.av,l)
+if(s!=null&&m.d==null)return new A.dL(A.cj(A.c([B.Qr,B.ac,A.aA(s,l,l,l,l,l,l),B.b6,A.uv(!1,B.Q3,B.H,l,l,l,l,l,m.ga1R(),l,l)],t.p),B.N,B.t,B.c8),B.av,l)
 s=m.n4(m.d)
 r=A.V(s).i("an<1>")
 q=A.X(new A.an(s,m.gKt(),r),r.i("p.E"))
@@ -69539,11 +69539,11 @@ if(q==null)q="Liquidity"
 f=r.h(0,"style")
 p=f==null?k:J.a2(f)
 if(p==null)p="liquidity"
-f=A.c([B.Qw,B.ap,A.aA(q+" leads at "+l.tx(r.h(0,i))+" across "+A.cp(r.h(0,h))+" closed trades.",k,k,k,k,k,k),B.ac,A.aA("Backtest on the last five days of 15-minute prices. $1,000 compounded through every closed trade, in time order, finishes at "+A.cp(r.h(0,g))+".",k,k,k,k,k,k),B.ap,A.aA("Stops hit "+A.cp(r.h(0,"sl_hit"))+"    targets hit "+A.cp(r.h(0,"tp_hit")),k,k,k,k,k,k),A.aA("TP1 "+A.cp(r.h(0,"tp1_hit"))+"    TP2 "+A.cp(r.h(0,"tp2_hit"))+"    TP3 "+A.cp(r.h(0,"tp3_hit")),k,k,k,k,k,k),A.aA("Expectancy "+A.cp(r.h(0,"expectancy"))+"    max drawdown "+l.ZA(r.h(0,"max_drawdown_fraction")),k,k,k,k,k,k),B.ac,B.Q7],t.p)
+f=A.c([B.Qw,B.ap,A.aA(q+" leads at "+l.tx(r.h(0,i))+" across "+A.cp(r.h(0,h))+" closed trades.",k,k,k,k,k,k),B.ac,A.aA("Backtest on the last five days of 15-minute prices. $1,000 compounded through every closed trade, in time order, finishes at "+A.cp(r.h(0,g))+".",k,k,k,k,k,k),B.ap,A.aA("Stops hit "+A.cp(r.h(0,"sl_hit"))+"    targets hit "+A.cp(r.h(0,"tp_hit")),k,k,k,k,k,k),A.aA("TP1 "+A.cp(r.h(0,"tp1_hit"))+"    TP2 "+A.cp(r.h(0,"tp2_hit"))+"    TP3 "+A.cp(r.h(0,"tp3_hit")),k,k,k,k,k,k),A.aA("Expectancy "+A.cp(r.h(0,"expectancy"))+"    max drawdown "+l.ZA(r.h(0,"max_drawdown_fraction")),k,k,k,k,k,k),B.ac,B.Q8],t.p)
 for(o=A.eX(s,1,k,A.V(s).c),n=o.$ti,o=new A.aJ(o,o.gB(0),n.i("aJ<ad.E>")),n=n.i("ad.E");o.p();){m=o.d
 if(m==null)m=n.a(m)
 f.push(A.aA(A.i(m.h(0,j))+"  "+l.tx(m.h(0,i))+" on "+A.cp(m.h(0,h))+" trades, $1,000 finishes at "+A.cp(m.h(0,g)),k,k,k,k,k,k))}f.push(B.ac)
-f.push(B.PS)
+f.push(B.PT)
 f.push(B.cU)
 o=l.a.d===p
 n=o?k:new A.a9F(l,p)
@@ -69561,9 +69561,9 @@ o=s+q
 p.push(new A.um(1,B.ip,o<h.length?j.A3(h[o],!1):B.cd,i))
 B.b.J(r,p)}f.push(new A.bX(B.hO,A.eS(r,B.N,B.t,B.y,0),i))}r=j.db
 n=r==null?i:j.Jx(r)
-if(j.gj6())if(j.gph()){r=j.a.r?"Home \xb7 weekend session: XAUUSD247, BTCUSD, and ETHUSD across every enabled desk.":"Home \xb7 weekend session is off. Turn it on in Settings to watch XAUUSD247, BTCUSD, and ETHUSD."
+if(j.gj6())if(j.gph()){r=j.a.r?"Home \xb7 weekend session: XAUUSD247, BTCUSD, ETHUSD, and SOLUSD across every enabled desk.":"Home \xb7 weekend session is off. Turn it on in Settings to watch XAUUSD247, BTCUSD, ETHUSD, and SOLUSD."
 m=r}else m="Home \xb7 every enabled desk across the watched Exness-listed symbols."
-else if(j.gph()){r=j.a.r?"This desk only \xb7 weekend session: XAUUSD247, BTCUSD, and ETHUSD.":"This desk only \xb7 weekend session is off."
+else if(j.gph()){r=j.a.r?"This desk only \xb7 weekend session: XAUUSD247, BTCUSD, ETHUSD, and SOLUSD.":"This desk only \xb7 weekend session is off."
 m=r}else m="This desk only \xb7 open Home to see every enabled strategy together."
 r=j.gj6()
 p=""+h.length
@@ -69641,7 +69641,7 @@ if(J.d(a8.h(0,"style"),"liquidity")&&a8.h(0,a4)!=null){j=a8.h(0,a4)
 e=typeof j=="number"?B.d.aw(j):0
 j=e===1?"touch":"touches"
 g.push(A.aA("Heatmap \xb7 "+e+" "+j,a0,a0,a0,B.ch,a0,a0))}j=A.c([A.ff(A.cj(g,B.N,B.t,B.y),1)],f)
-if(s)j.push(B.PX)
+if(s)j.push(B.PY)
 j=A.c([A.eS(j,B.a2,B.t,B.y,0)],f)
 if(s){i=A.iM(8)
 h=A.CE(B.bc,1)
@@ -69651,9 +69651,9 @@ c=a8.h(0,a3)
 d=a.lf("New SL",p,B.bY,c==null?a0:J.a2(c),d)
 c=a8.h(0,a5)
 b=a8.h(0,a3)
-B.b.J(j,A.c([B.ac,A.lU(A.cj(A.c([g,B.aD,d,a.lf("Next TP",o,B.bn,b==null?a0:J.a2(b),c),B.aD,A.et(A.uv(!1,B.PZ,B.H,a0,a0,a0,a0,a0,new A.aa4(a,a6,q),a0,a0),a0,1/0)],f),B.N,B.t,B.y),a0,new A.cZ(B.AP,a0,h,i,a0,a0,B.at),a0,a0,B.lH,1/0)],f))}j.push(B.aD)
+B.b.J(j,A.c([B.ac,A.lU(A.cj(A.c([g,B.aD,d,a.lf("Next TP",o,B.bn,b==null?a0:J.a2(b),c),B.aD,A.et(A.uv(!1,B.Q_,B.H,a0,a0,a0,a0,a0,new A.aa4(a,a6,q),a0,a0),a0,1/0)],f),B.N,B.t,B.y),a0,new A.cZ(B.AP,a0,h,i,a0,a0,B.at),a0,a0,B.lH,1/0)],f))}j.push(B.aD)
 i=a7==="open"
-if(i)B.b.J(j,A.c([A.eS(A.c([A.ff(A.auF(B.it,B.Q0,new A.aa5(a,a8)),1),B.wW,A.ff(A.uv(!1,B.Qq,B.H,a0,a0,a0,a0,a0,new A.aa6(a,a6),a0,a0),1)],f),B.a2,B.t,B.y,0),B.aD,A.et(A.a_M(B.Q3,new A.aa7(a,a8),a0),a0,1/0),B.aD,A.et(A.a_M(B.Q4,new A.aa8(a,a6),a0),a0,1/0),B.aD],f))
+if(i)B.b.J(j,A.c([A.eS(A.c([A.ff(A.auF(B.it,B.Q1,new A.aa5(a,a8)),1),B.wW,A.ff(A.uv(!1,B.Qq,B.H,a0,a0,a0,a0,a0,new A.aa6(a,a6),a0,a0),1)],f),B.a2,B.t,B.y,0),B.aD,A.et(A.a_M(B.Q4,new A.aa7(a,a8),a0),a0,1/0),B.aD,A.et(A.a_M(B.Q5,new A.aa8(a,a6),a0),a0,1/0),B.aD],f))
 j.push(a.Y7("Entry",a8.h(0,a5),B.bc))
 if(i){h=a8.h(0,"original_stop")
 if(h==null)h=a8.h(0,a1)}else h=a8.h(0,a1)
@@ -69738,7 +69738,7 @@ t.F5.a(h)
 s=h==null?k:h.cL(0,t.N,t.z)
 if(s==null)s=B.bM
 h=t.p
-r=A.c([B.Qv,B.aD,B.Q5,A.a4Q(B.a7,k,new A.aab(l),k,B.Qo,l.ay)],h)
+r=A.c([B.Qv,B.aD,B.Q6,A.a4Q(B.a7,k,new A.aab(l),k,B.Qo,l.ay)],h)
 q=a==null
 if((q?k:a.h(0,"trail"))!=null)r.push(A.aA(J.a2(a.h(0,"trail")),k,k,k,k,k,k))
 r=A.cj(r,B.N,B.t,B.y)
@@ -69762,14 +69762,14 @@ n=t.kc.a(l.x.h(0,"assumptions"))
 n=J.bg(n==null?B.dz:n)
 while(n.p())o.push(A.aA(J.a2(n.gH()),k,k,k,k,k,k))
 B.b.J(p,o)}p=A.cj(p,B.N,B.t,B.y)
-o=A.c([B.PV,B.aD,A.aA(l.as==="granted"?"Ready trades use a long siren, refresh about every 8 seconds, and stick until you tap them.":"Allow alerts once. Ready trades then use a long siren and a sticky desktop notification.",k,k,k,k,k,k),B.aD,B.Qj,B.cU],h)
+o=A.c([B.PW,B.aD,A.aA(l.as==="granted"?"Ready trades use a long siren, refresh about every 8 seconds, and stick until you tap them.":"Allow alerts once. Ready trades then use a long siren and a sticky desktop notification.",k,k,k,k,k,k),B.aD,B.Qj,B.cU],h)
 if(l.as!=="granted")o.push(A.uv(!1,B.Qc,B.H,k,k,k,k,k,l.gZ6(),k,k))
 r=A.c([new A.dL(r,B.av,k),B.wX,new A.dL(p,B.av,k),B.b6,new A.dL(A.cj(o,B.N,B.t,B.y),B.av,k)],h)
 if(!q){q=A.cp(a.h(0,"price"))
 p=a.h(0,"vendor_symbol")
 p=A.i(p==null?"":p)
 o=a.h(0,j)
-B.b.J(r,A.c([B.b6,A.aA("Last "+q+"  "+p+"  "+A.i(o==null?"":o),k,k,k,k,k,k),B.ap,B.Q1],h))}return A.cj(r,B.N,B.t,B.y)},
+B.b.J(r,A.c([B.b6,A.aA("Last "+q+"  "+p+"  "+A.i(o==null?"":o),k,k,k,k,k,k),B.ap,B.Q2],h))}return A.cj(r,B.N,B.t,B.y)},
 tx(a){if(typeof a!="number")return"\u2014"
 return B.d.T(Math.abs(a)<=1?a*100:a,0)+"%"},
 ZA(a){if(typeof a!="number")return"\u2014"
@@ -69885,7 +69885,7 @@ $1(a){return a.cL(0,t.N,t.z)},
 $S:49}
 A.aac.prototype={
 $2(a5,a6){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b=this,a=null,a0="instrument_id",a1=a6.b,a2=a1>=980,a3=b.a,a4=a3.a
-if(a4==null)s=B.EA
+if(a4==null)s=B.Ez
 else{r=b.b
 q=r.d
 q=q==null?a:q.h(0,"record")
@@ -69914,7 +69914,7 @@ a4=p.a(a4.h(0,"record"))
 i=a4==null?a:a4.cL(0,t.N,t.z)
 if(i==null)i=B.bM
 if(o==null)o=B.bM
-k.push(new A.dL(A.cj(A.c([A.aA(j+" track record",a,a,a,B.ar,a,a),B.ac,A.l1(A.c([r.mW("Stops hit",i.h(0,"sl"),B.bY),r.mW("Targets hit",i.h(0,"tp"),B.bn),r.mW("TP1",i.h(0,"tp1"),B.bn),r.mW("TP2",i.h(0,"tp2"),B.hr),r.mW("TP3",i.h(0,"tp3"),B.hs),r.mW("Still open",i.h(0,"open"),B.bc)],q),B.bB,8,16),B.ac,A.aA("All symbols: "+A.cp(o.h(0,"sl"))+" stops hit, "+A.cp(o.h(0,"tp"))+" targets hit.",a,a,a,a,a,a),B.ap,B.Q_],q),B.N,B.t,B.y),B.av,a))
+k.push(new A.dL(A.cj(A.c([A.aA(j+" track record",a,a,a,B.ar,a,a),B.ac,A.l1(A.c([r.mW("Stops hit",i.h(0,"sl"),B.bY),r.mW("Targets hit",i.h(0,"tp"),B.bn),r.mW("TP1",i.h(0,"tp1"),B.bn),r.mW("TP2",i.h(0,"tp2"),B.hr),r.mW("TP3",i.h(0,"tp3"),B.hs),r.mW("Still open",i.h(0,"open"),B.bc)],q),B.bB,8,16),B.ac,A.aA("All symbols: "+A.cp(o.h(0,"sl"))+" stops hit, "+A.cp(o.h(0,"tp"))+" targets hit.",a,a,a,a,a,a),B.ap,B.Q0],q),B.N,B.t,B.y),B.av,a))
 k.push(B.b6)
 s=k}a4=b.b
 h=a4.a.w?a4.Xu():B.cd
@@ -70006,8 +70006,8 @@ $S:89}
 A.aa0.prototype={
 $1(a){var s,r=a.h(0,"instrument_id")
 r=r==null?null:J.a2(r)
-s=B.b.hd(B.Eg,r==null?"":r)
-return s<0?12:s},
+s=B.b.hd(B.EW,r==null?"":r)
+return s<0?15:s},
 $S:453}
 A.a9Z.prototype={
 $1(a){return J.d(a.h(0,"action"),"BUY")||J.d(a.h(0,"action"),"SELL")},
@@ -70167,7 +70167,7 @@ o=n.c
 o.toString
 s.push(new A.d6((A.c5(o,B.fP,r).w.a.a-36)/2,m,n.Hh(p.a,p.b,!0),m))}l=A.c([k,B.ac,A.l1(s,B.bB,0,4),n.M2(!0),n.GE(!0),n.Gl(!0),n.KM()],l)
 l.push(n.Gp())
-return new A.bX(B.Cc,A.cj(l,B.a2,B.t,B.y),m)}l=A.c([B.PR,B.b6],l)
+return new A.bX(B.Cc,A.cj(l,B.a2,B.t,B.y),m)}l=A.c([B.PS,B.b6],l)
 B.b.J(l,k)
 l.push(B.wX)
 l.push(B.PQ)
@@ -70186,17 +70186,17 @@ r=A.c([A.a4Q(B.a7,!0,new A.aag(this),q,r,this.w)],p)
 if(!a){q=this.x
 B.b.J(r,A.c([A.aA(q.length===0?"Browsers cannot alert every few seconds if LiquidityPro is fully quit. Leave the installed app open and prevent sleep.":q,s,s,s,B.cW,s,s),B.ap,B.Qm,B.ac],p))}return A.cj(r,B.N,B.t,B.y)},
 WK(){return this.Gl(!1)},
-M2(a){var s=null,r=A.aA(a?"Weekend":"Weekend session",s,s,s,s,s,s),q=a?s:B.Q9
+M2(a){var s=null,r=A.aA(a?"Weekend":"Weekend session",s,s,s,s,s,s),q=a?s:B.PR
 return A.a4Q(B.a7,!0,this.ga4H(),q,r,this.f)},
 a6i(){return this.M2(!1)},
 GE(a){var s=null,r=A.aA(a?"Chart":"Show chart",s,s,s,s,s,s),q=a?s:B.Qs
 return A.a4Q(B.a7,!0,this.ga4x(),q,r,this.r)},
 Xv(){return this.GE(!1)},
-Gp(){return new A.bX(B.C8,A.cj(A.c([A.am8(B.CI,B.Qu,new A.aah(this)),B.ap,B.PY],t.p),B.cz,B.t,B.y),null)},
+Gp(){return new A.bX(B.C8,A.cj(A.c([A.am8(B.CI,B.Qu,new A.aah(this)),B.ap,B.PZ],t.p),B.cz,B.t,B.y),null)},
 KM(){var s,r,q,p=this,o=null,n=A.aA(B.b.vf(B.iA,new A.aav(p)).c,o,o,o,B.ch,o,o),m=p.y,l=A.c([],t.FG)
 for(s=t.b7,r=0;r<6;++r){q=B.iA[r]
 l.push(new A.oH(q.a,A.aA(q.b,o,o,o,o,o,o),B.eg,o,s))}s=t.p
-return A.cj(A.c([B.b6,B.PU,B.ap,n,A.eS(A.c([A.ff(new A.oG(l,m,new A.aaw(p),!0,o,t.Af),1),A.alh(o,o,B.CK,o,o,new A.aax(p),o,o,"Play this sound")],s),B.a2,B.t,B.y,0)],s),B.N,B.t,B.y)},
+return A.cj(A.c([B.b6,B.PV,B.ap,n,A.eS(A.c([A.ff(new A.oG(l,m,new A.aaw(p),!0,o,t.Af),1),A.alh(o,o,B.CK,o,o,new A.aax(p),o,o,"Play this sound")],s),B.a2,B.t,B.y,0)],s),B.N,B.t,B.y)},
 Hh(a,b,c){var s,r,q,p=null
 if(c){$label0$0:{if("price"===a){s="Price"
 break $label0$0}if("swing"===a){s="Swing"
@@ -74346,7 +74346,7 @@ B.zY=new A.a61()
 B.V=new A.Iu()
 B.bV=new A.a64()
 B.d_=new A.Ix(0,0,0,0)
-B.ED=s([],A.ak("x<aDR>"))
+B.EC=s([],A.ak("x<aDR>"))
 B.SJ=new A.a68()
 B.de=new A.IP()
 B.bW=new A.IQ()
@@ -74833,13 +74833,12 @@ B.RP=new A.jF(6,0.11)
 B.RN=new A.jF(8,0.12)
 B.RM=new A.jF(12,0.14)
 B.m6=s([B.RL,B.RQ,B.RO,B.RP,B.RN,B.RM],A.ak("x<jF>"))
-B.Eg=s(["XAUUSD","XAUUSD247","XAGUSD","BTCUSD","ETHUSD","EURUSD","GBPUSD","USDJPY","USOIL","US30","USTEC","US500"],t.s)
 B.x1=new A.xv(0,"left")
 B.x2=new A.xv(1,"right")
-B.Eh=s([B.x1,B.x2],A.ak("x<xv>"))
+B.Eg=s([B.x1,B.x2],A.ak("x<xv>"))
 B.aJ=new A.xz(0,"upstream")
 B.p=new A.xz(1,"downstream")
-B.Ej=s([B.aJ,B.p],A.ak("x<xz>"))
+B.Ei=s([B.aJ,B.p],A.ak("x<xz>"))
 B.aL=new A.xD(0,"rtl")
 B.a3=new A.xD(1,"ltr")
 B.ix=s([B.aL,B.a3],A.ak("x<xD>"))
@@ -74847,13 +74846,13 @@ B.fN=new A.hB(0,"leading")
 B.bD=new A.hB(1,"title")
 B.ee=new A.hB(2,"subtitle")
 B.fO=new A.hB(3,"trailing")
-B.Ep=s([B.fN,B.bD,B.ee,B.fO],A.ak("x<hB>"))
+B.Eo=s([B.fN,B.bD,B.ee,B.fO],A.ak("x<hB>"))
 B.A9=new A.lL(0,"auto")
 B.Aa=new A.lL(1,"full")
 B.Ab=new A.lL(2,"chromium")
-B.Eq=s([B.A9,B.Aa,B.Ab,B.bX],A.ak("x<lL>"))
+B.Ep=s([B.A9,B.Aa,B.Ab,B.bX],A.ak("x<lL>"))
 B.bj=new A.ec(1,"fuchsia")
-B.Er=s([B.aq,B.bj,B.ak,B.b7,B.b8,B.b9],A.ak("x<ec>"))
+B.Eq=s([B.aq,B.bj,B.ak,B.b7,B.b8,B.b9],A.ak("x<ec>"))
 B.xB=new A.qv(0,"topLeft")
 B.xE=new A.qv(3,"bottomRight")
 B.RG=new A.jE(B.xB,B.xE)
@@ -74862,33 +74861,33 @@ B.xC=new A.qv(1,"topRight")
 B.xD=new A.qv(2,"bottomLeft")
 B.RH=new A.jE(B.xC,B.xD)
 B.RI=new A.jE(B.xD,B.xC)
-B.Es=s([B.RG,B.RJ,B.RH,B.RI],A.ak("x<jE>"))
-B.Eu=s(["click","scroll"],t.s)
+B.Er=s([B.RG,B.RJ,B.RH,B.RI],A.ak("x<jE>"))
+B.Et=s(["click","scroll"],t.s)
 B.z2=new A.jY()
 B.ja=new A.H6(1,"page")
 B.jb=new A.eT(B.aG,B.ja)
-B.Ev=s([B.z2,B.jb],A.ak("x<aL>"))
-B.EE=s([],t.QP)
+B.Eu=s([B.z2,B.jb],A.ak("x<aL>"))
+B.ED=s([],t.QP)
 B.m9=s([],t.E)
 B.ma=s([],A.ak("x<aDC>"))
-B.Ey=s([],t.D)
-B.EB=s([],t.fJ)
-B.Ez=s([],t.ER)
+B.Ex=s([],t.D)
+B.EA=s([],t.fJ)
+B.Ey=s([],t.ER)
 B.m8=s([],t.H7)
-B.EF=s([],t.tc)
+B.EE=s([],t.tc)
 B.eX=s([],t.jl)
-B.EH=s([],t.wi)
-B.EG=s([],A.ak("x<ama<@>>"))
+B.EG=s([],t.wi)
+B.EF=s([],A.ak("x<ama<@>>"))
 B.iy=s([],t.AO)
-B.EC=s([],t.D1)
+B.EB=s([],t.D1)
 B.iz=s([],t.g)
 B.m7=s([],t.s)
 B.aj=s([],t.oU)
-B.EI=s([],t.Lx)
-B.EA=s([],t.p)
-B.Ex=s([],t.t)
+B.EH=s([],t.Lx)
+B.Ez=s([],t.p)
+B.Ew=s([],t.t)
 B.dz=s([],t.ee)
-B.EJ=s([],t.XS)
+B.EI=s([],t.XS)
 B.is=new A.fC(0)
 B.Cq=new A.fC(1)
 B.Cr=new A.fC(2)
@@ -74922,6 +74921,7 @@ B.iU=new A.fk(7,"functionModifier")
 B.rk=new A.fk(8,"symbolModifier")
 B.mc=s([B.cF,B.cG,B.cH,B.cI,B.iR,B.iS,B.iT,B.iU,B.rk],A.ak("x<fk>"))
 B.iB=s([!0,!1],t.HZ)
+B.EW=s(["XAUUSD","XAUUSD247","XAGUSD","BTCUSD","ETHUSD","SOLUSD","EURUSD","GBPUSD","USDJPY","USOIL","US30","USTEC","US500","XPDUSD","COPPER"],t.s)
 B.Aw=new A.y(0.14901960784313725,0,0,0,B.f)
 B.bO=new A.n(0,3)
 B.yE=new A.ba(0,B.G,B.Aw,B.bO,8)
@@ -74955,8 +74955,8 @@ B.Gr=new A.ku(4,"spaceAround")
 B.Gs=new A.ku(5,"spaceEvenly")
 B.c8=new A.EZ(0,"min")
 B.y=new A.EZ(1,"max")
-B.H4={in:0,iw:1,ji:2,jw:3,mo:4,aam:5,adp:6,aue:7,ayx:8,bgm:9,bjd:10,ccq:11,cjr:12,cka:13,cmk:14,coy:15,cqu:16,drh:17,drw:18,gav:19,gfx:20,ggn:21,gti:22,guv:23,hrr:24,ibi:25,ilw:26,jeg:27,kgc:28,kgh:29,koj:30,krm:31,ktr:32,kvs:33,kwq:34,kxe:35,kzj:36,kzt:37,lii:38,lmm:39,meg:40,mst:41,mwj:42,myt:43,nad:44,ncp:45,nnx:46,nts:47,oun:48,pcr:49,pmc:50,pmu:51,ppa:52,ppr:53,pry:54,puz:55,sca:56,skk:57,tdu:58,thc:59,thx:60,tie:61,tkk:62,tlw:63,tmp:64,tne:65,tnf:66,tsf:67,uok:68,xba:69,xia:70,xkh:71,xsj:72,ybd:73,yma:74,ymt:75,yos:76,yuu:77}
-B.b3=new A.bD(B.H4,["id","he","yi","jv","ro","aas","dz","ktz","nun","bcg","drl","rki","mom","cmr","xch","pij","quh","khk","prs","dev","vaj","gvr","nyc","duz","jal","opa","gal","oyb","tdf","kml","kwv","bmf","dtp","gdj","yam","tvd","dtp","dtp","raq","rmx","cir","mry","vaj","mry","xny","kdz","ngv","pij","vaj","adx","huw","phr","bfy","lcq","prt","pub","hle","oyb","dtp","tpo","oyb","ras","twm","weo","tyj","kak","prs","taj","ema","cax","acn","waw","suj","rki","lrr","mtm","zom","yug"],t.li)
+B.H5={in:0,iw:1,ji:2,jw:3,mo:4,aam:5,adp:6,aue:7,ayx:8,bgm:9,bjd:10,ccq:11,cjr:12,cka:13,cmk:14,coy:15,cqu:16,drh:17,drw:18,gav:19,gfx:20,ggn:21,gti:22,guv:23,hrr:24,ibi:25,ilw:26,jeg:27,kgc:28,kgh:29,koj:30,krm:31,ktr:32,kvs:33,kwq:34,kxe:35,kzj:36,kzt:37,lii:38,lmm:39,meg:40,mst:41,mwj:42,myt:43,nad:44,ncp:45,nnx:46,nts:47,oun:48,pcr:49,pmc:50,pmu:51,ppa:52,ppr:53,pry:54,puz:55,sca:56,skk:57,tdu:58,thc:59,thx:60,tie:61,tkk:62,tlw:63,tmp:64,tne:65,tnf:66,tsf:67,uok:68,xba:69,xia:70,xkh:71,xsj:72,ybd:73,yma:74,ymt:75,yos:76,yuu:77}
+B.b3=new A.bD(B.H5,["id","he","yi","jv","ro","aas","dz","ktz","nun","bcg","drl","rki","mom","cmr","xch","pij","quh","khk","prs","dev","vaj","gvr","nyc","duz","jal","opa","gal","oyb","tdf","kml","kwv","bmf","dtp","gdj","yam","tvd","dtp","dtp","raq","rmx","cir","mry","vaj","mry","xny","kdz","ngv","pij","vaj","adx","huw","phr","bfy","lcq","prt","pub","hle","oyb","dtp","tpo","oyb","ras","twm","weo","tyj","kak","prs","taj","ema","cax","acn","waw","suj","rki","lrr","mtm","zom","yug"],t.li)
 B.bb=new A.y(0.2,0,0,0,B.f)
 B.iX=new A.n(0,2)
 B.yB=new A.ba(-1,B.G,B.bb,B.iX,1)
@@ -74964,7 +74964,7 @@ B.bd=new A.y(0.1411764705882353,0,0,0,B.f)
 B.bs=new A.n(0,1)
 B.ys=new A.ba(0,B.G,B.bd,B.bs,1)
 B.yA=new A.ba(0,B.G,B.b_,B.bs,3)
-B.ES=s([B.yB,B.ys,B.yA],t.E)
+B.ER=s([B.yB,B.ys,B.yA],t.E)
 B.yz=new A.ba(-2,B.G,B.bb,B.bO,1)
 B.yK=new A.ba(0,B.G,B.bd,B.iX,2)
 B.yu=new A.ba(0,B.G,B.b_,B.bs,5)
@@ -74972,7 +74972,7 @@ B.E1=s([B.yz,B.yK,B.yu],t.E)
 B.yt=new A.ba(-2,B.G,B.bb,B.bO,3)
 B.yw=new A.ba(0,B.G,B.bd,B.bO,4)
 B.yU=new A.ba(0,B.G,B.b_,B.bs,8)
-B.EN=s([B.yt,B.yw,B.yU],t.E)
+B.EM=s([B.yt,B.yw,B.yU],t.E)
 B.yy=new A.ba(-1,B.G,B.bb,B.iX,4)
 B.Hf=new A.n(0,4)
 B.yG=new A.ba(0,B.G,B.bd,B.Hf,5)
@@ -75011,7 +75011,7 @@ B.He=new A.n(0,24)
 B.yP=new A.ba(3,B.G,B.bd,B.He,38)
 B.yI=new A.ba(8,B.G,B.b_,B.rt,46)
 B.Ef=s([B.yx,B.yP,B.yI],t.E)
-B.Gt=new A.cy([0,B.m9,1,B.ES,2,B.E1,3,B.EN,4,B.Dl,6,B.E5,8,B.DG,9,B.DT,12,B.E8,16,B.E7,24,B.Ef],A.ak("cy<q,S<ba>>"))
+B.Gt=new A.cy([0,B.m9,1,B.ER,2,B.E1,3,B.EM,4,B.Dl,6,B.E5,8,B.DG,9,B.DT,12,B.E8,16,B.E7,24,B.Ef],A.ak("cy<q,S<ba>>"))
 B.bf=new A.e(4294968065)
 B.jl=new A.Z(B.bf,!1,!1,!0,!1,B.k)
 B.b1=new A.e(4294968066)
@@ -75486,8 +75486,8 @@ B.Gy=new A.cy([0,"FontWeight.w100",1,"FontWeight.w200",2,"FontWeight.w300",3,"Fo
 B.rp={AVRInput:0,AVRPower:1,Accel:2,Accept:3,Again:4,AllCandidates:5,Alphanumeric:6,AltGraph:7,AppSwitch:8,ArrowDown:9,ArrowLeft:10,ArrowRight:11,ArrowUp:12,Attn:13,AudioBalanceLeft:14,AudioBalanceRight:15,AudioBassBoostDown:16,AudioBassBoostToggle:17,AudioBassBoostUp:18,AudioFaderFront:19,AudioFaderRear:20,AudioSurroundModeNext:21,AudioTrebleDown:22,AudioTrebleUp:23,AudioVolumeDown:24,AudioVolumeMute:25,AudioVolumeUp:26,Backspace:27,BrightnessDown:28,BrightnessUp:29,BrowserBack:30,BrowserFavorites:31,BrowserForward:32,BrowserHome:33,BrowserRefresh:34,BrowserSearch:35,BrowserStop:36,Call:37,Camera:38,CameraFocus:39,Cancel:40,CapsLock:41,ChannelDown:42,ChannelUp:43,Clear:44,Close:45,ClosedCaptionToggle:46,CodeInput:47,ColorF0Red:48,ColorF1Green:49,ColorF2Yellow:50,ColorF3Blue:51,ColorF4Grey:52,ColorF5Brown:53,Compose:54,ContextMenu:55,Convert:56,Copy:57,CrSel:58,Cut:59,DVR:60,Delete:61,Dimmer:62,DisplaySwap:63,Eisu:64,Eject:65,End:66,EndCall:67,Enter:68,EraseEof:69,Esc:70,Escape:71,ExSel:72,Execute:73,Exit:74,F1:75,F10:76,F11:77,F12:78,F13:79,F14:80,F15:81,F16:82,F17:83,F18:84,F19:85,F2:86,F20:87,F21:88,F22:89,F23:90,F24:91,F3:92,F4:93,F5:94,F6:95,F7:96,F8:97,F9:98,FavoriteClear0:99,FavoriteClear1:100,FavoriteClear2:101,FavoriteClear3:102,FavoriteRecall0:103,FavoriteRecall1:104,FavoriteRecall2:105,FavoriteRecall3:106,FavoriteStore0:107,FavoriteStore1:108,FavoriteStore2:109,FavoriteStore3:110,FinalMode:111,Find:112,Fn:113,FnLock:114,GoBack:115,GoHome:116,GroupFirst:117,GroupLast:118,GroupNext:119,GroupPrevious:120,Guide:121,GuideNextDay:122,GuidePreviousDay:123,HangulMode:124,HanjaMode:125,Hankaku:126,HeadsetHook:127,Help:128,Hibernate:129,Hiragana:130,HiraganaKatakana:131,Home:132,Hyper:133,Info:134,Insert:135,InstantReplay:136,JunjaMode:137,KanaMode:138,KanjiMode:139,Katakana:140,Key11:141,Key12:142,LastNumberRedial:143,LaunchApplication1:144,LaunchApplication2:145,LaunchAssistant:146,LaunchCalendar:147,LaunchContacts:148,LaunchControlPanel:149,LaunchMail:150,LaunchMediaPlayer:151,LaunchMusicPlayer:152,LaunchPhone:153,LaunchScreenSaver:154,LaunchSpreadsheet:155,LaunchWebBrowser:156,LaunchWebCam:157,LaunchWordProcessor:158,Link:159,ListProgram:160,LiveContent:161,Lock:162,LogOff:163,MailForward:164,MailReply:165,MailSend:166,MannerMode:167,MediaApps:168,MediaAudioTrack:169,MediaClose:170,MediaFastForward:171,MediaLast:172,MediaPause:173,MediaPlay:174,MediaPlayPause:175,MediaRecord:176,MediaRewind:177,MediaSkip:178,MediaSkipBackward:179,MediaSkipForward:180,MediaStepBackward:181,MediaStepForward:182,MediaStop:183,MediaTopMenu:184,MediaTrackNext:185,MediaTrackPrevious:186,MicrophoneToggle:187,MicrophoneVolumeDown:188,MicrophoneVolumeMute:189,MicrophoneVolumeUp:190,ModeChange:191,NavigateIn:192,NavigateNext:193,NavigateOut:194,NavigatePrevious:195,New:196,NextCandidate:197,NextFavoriteChannel:198,NextUserProfile:199,NonConvert:200,Notification:201,NumLock:202,OnDemand:203,Open:204,PageDown:205,PageUp:206,Pairing:207,Paste:208,Pause:209,PinPDown:210,PinPMove:211,PinPToggle:212,PinPUp:213,Play:214,PlaySpeedDown:215,PlaySpeedReset:216,PlaySpeedUp:217,Power:218,PowerOff:219,PreviousCandidate:220,Print:221,PrintScreen:222,Process:223,Props:224,RandomToggle:225,RcLowBattery:226,RecordSpeedNext:227,Redo:228,RfBypass:229,Romaji:230,STBInput:231,STBPower:232,Save:233,ScanChannelsToggle:234,ScreenModeNext:235,ScrollLock:236,Select:237,Settings:238,ShiftLevel5:239,SingleCandidate:240,Soft1:241,Soft2:242,Soft3:243,Soft4:244,Soft5:245,Soft6:246,Soft7:247,Soft8:248,SpeechCorrectionList:249,SpeechInputToggle:250,SpellCheck:251,SplitScreenToggle:252,Standby:253,Subtitle:254,Super:255,Symbol:256,SymbolLock:257,TV:258,TV3DMode:259,TVAntennaCable:260,TVAudioDescription:261,TVAudioDescriptionMixDown:262,TVAudioDescriptionMixUp:263,TVContentsMenu:264,TVDataService:265,TVInput:266,TVInputComponent1:267,TVInputComponent2:268,TVInputComposite1:269,TVInputComposite2:270,TVInputHDMI1:271,TVInputHDMI2:272,TVInputHDMI3:273,TVInputHDMI4:274,TVInputVGA1:275,TVMediaContext:276,TVNetwork:277,TVNumberEntry:278,TVPower:279,TVRadioService:280,TVSatellite:281,TVSatelliteBS:282,TVSatelliteCS:283,TVSatelliteToggle:284,TVTerrestrialAnalog:285,TVTerrestrialDigital:286,TVTimer:287,Tab:288,Teletext:289,Undo:290,Unidentified:291,VideoModeNext:292,VoiceDial:293,WakeUp:294,Wink:295,Zenkaku:296,ZenkakuHankaku:297,ZoomIn:298,ZoomOut:299,ZoomToggle:300}
 B.Gz=new A.bD(B.rp,[B.oF,B.oG,B.ml,B.mA,B.mB,B.mZ,B.n_,B.f0,B.q8,B.bf,B.b1,B.b2,B.bg,B.mC,B.oy,B.oz,B.oA,B.q_,B.oB,B.oC,B.oD,B.oE,B.q0,B.q1,B.o9,B.ob,B.oa,B.ao,B.mO,B.mP,B.or,B.os,B.ot,B.ou,B.ov,B.ow,B.ox,B.q9,B.mQ,B.qa,B.mD,B.dD,B.oH,B.oI,B.iF,B.nX,B.oP,B.n0,B.oJ,B.oK,B.oL,B.oM,B.oN,B.oO,B.n1,B.mE,B.n2,B.ms,B.mt,B.mu,B.pN,B.an,B.oQ,B.oR,B.nh,B.mR,B.c0,B.qb,B.f_,B.mv,B.dC,B.dC,B.mw,B.mF,B.oS,B.nr,B.nA,B.nB,B.nC,B.nD,B.nE,B.nF,B.nG,B.nH,B.nI,B.nJ,B.ns,B.nK,B.nL,B.nM,B.nN,B.nO,B.nt,B.nu,B.nv,B.nw,B.nx,B.ny,B.nz,B.oT,B.oU,B.oV,B.oW,B.oX,B.oY,B.oZ,B.p_,B.p0,B.p1,B.p2,B.p3,B.n3,B.mG,B.iE,B.mm,B.qc,B.qd,B.n4,B.n5,B.n6,B.n7,B.p4,B.p5,B.p6,B.ne,B.nf,B.ni,B.qe,B.mH,B.mW,B.nj,B.nk,B.c1,B.mn,B.p7,B.iG,B.p8,B.ng,B.nl,B.nm,B.nn,B.qK,B.qL,B.qf,B.oh,B.oc,B.op,B.od,B.on,B.oq,B.oe,B.of,B.og,B.oo,B.oi,B.oj,B.ok,B.ol,B.om,B.p9,B.pa,B.pb,B.pc,B.mS,B.nY,B.nZ,B.o_,B.qh,B.pd,B.pO,B.pZ,B.pe,B.pf,B.pg,B.ph,B.o0,B.pi,B.pj,B.pk,B.pP,B.pQ,B.pR,B.pS,B.o1,B.pT,B.o2,B.o3,B.q2,B.q3,B.q5,B.q4,B.n8,B.pU,B.pV,B.pW,B.pX,B.o4,B.n9,B.pl,B.pm,B.na,B.qg,B.f1,B.pn,B.o5,B.dE,B.dF,B.pY,B.mx,B.mI,B.po,B.pp,B.pq,B.pr,B.mJ,B.ps,B.pt,B.pu,B.mT,B.mU,B.nb,B.o6,B.mV,B.nc,B.mK,B.pv,B.pw,B.px,B.my,B.py,B.no,B.pD,B.pE,B.o7,B.pz,B.pA,B.f2,B.mL,B.pB,B.mr,B.nd,B.nP,B.nQ,B.nR,B.nS,B.nT,B.nU,B.nV,B.nW,B.q6,B.q7,B.o8,B.pC,B.mX,B.pF,B.mo,B.mp,B.mq,B.pH,B.qj,B.qk,B.ql,B.qm,B.qn,B.qo,B.qp,B.pI,B.qq,B.qr,B.qs,B.qt,B.qu,B.qv,B.qw,B.qx,B.qy,B.qz,B.qA,B.qB,B.pJ,B.qC,B.qD,B.qE,B.qF,B.qG,B.qH,B.qI,B.qJ,B.eZ,B.pG,B.mz,B.mk,B.pK,B.qi,B.mY,B.pL,B.np,B.nq,B.mM,B.mN,B.pM],A.ak("bD<m,e>"))
 B.GA=new A.bD(B.rp,[4294970632,4294970633,4294967553,4294968577,4294968578,4294969089,4294969090,4294967555,4294971393,4294968065,4294968066,4294968067,4294968068,4294968579,4294970625,4294970626,4294970627,4294970882,4294970628,4294970629,4294970630,4294970631,4294970884,4294970885,4294969871,4294969873,4294969872,4294967304,4294968833,4294968834,4294970369,4294970370,4294970371,4294970372,4294970373,4294970374,4294970375,4294971394,4294968835,4294971395,4294968580,4294967556,4294970634,4294970635,4294968321,4294969857,4294970642,4294969091,4294970636,4294970637,4294970638,4294970639,4294970640,4294970641,4294969092,4294968581,4294969093,4294968322,4294968323,4294968324,4294970703,4294967423,4294970643,4294970644,4294969108,4294968836,4294968069,4294971396,4294967309,4294968325,4294967323,4294967323,4294968326,4294968582,4294970645,4294969345,4294969354,4294969355,4294969356,4294969357,4294969358,4294969359,4294969360,4294969361,4294969362,4294969363,4294969346,4294969364,4294969365,4294969366,4294969367,4294969368,4294969347,4294969348,4294969349,4294969350,4294969351,4294969352,4294969353,4294970646,4294970647,4294970648,4294970649,4294970650,4294970651,4294970652,4294970653,4294970654,4294970655,4294970656,4294970657,4294969094,4294968583,4294967558,4294967559,4294971397,4294971398,4294969095,4294969096,4294969097,4294969098,4294970658,4294970659,4294970660,4294969105,4294969106,4294969109,4294971399,4294968584,4294968841,4294969110,4294969111,4294968070,4294967560,4294970661,4294968327,4294970662,4294969107,4294969112,4294969113,4294969114,4294971905,4294971906,4294971400,4294970118,4294970113,4294970126,4294970114,4294970124,4294970127,4294970115,4294970116,4294970117,4294970125,4294970119,4294970120,4294970121,4294970122,4294970123,4294970663,4294970664,4294970665,4294970666,4294968837,4294969858,4294969859,4294969860,4294971402,4294970667,4294970704,4294970715,4294970668,4294970669,4294970670,4294970671,4294969861,4294970672,4294970673,4294970674,4294970705,4294970706,4294970707,4294970708,4294969863,4294970709,4294969864,4294969865,4294970886,4294970887,4294970889,4294970888,4294969099,4294970710,4294970711,4294970712,4294970713,4294969866,4294969100,4294970675,4294970676,4294969101,4294971401,4294967562,4294970677,4294969867,4294968071,4294968072,4294970714,4294968328,4294968585,4294970678,4294970679,4294970680,4294970681,4294968586,4294970682,4294970683,4294970684,4294968838,4294968839,4294969102,4294969868,4294968840,4294969103,4294968587,4294970685,4294970686,4294970687,4294968329,4294970688,4294969115,4294970693,4294970694,4294969869,4294970689,4294970690,4294967564,4294968588,4294970691,4294967569,4294969104,4294969601,4294969602,4294969603,4294969604,4294969605,4294969606,4294969607,4294969608,4294971137,4294971138,4294969870,4294970692,4294968842,4294970695,4294967566,4294967567,4294967568,4294970697,4294971649,4294971650,4294971651,4294971652,4294971653,4294971654,4294971655,4294970698,4294971656,4294971657,4294971658,4294971659,4294971660,4294971661,4294971662,4294971663,4294971664,4294971665,4294971666,4294971667,4294970699,4294971668,4294971669,4294971670,4294971671,4294971672,4294971673,4294971674,4294971675,4294967305,4294970696,4294968330,4294967297,4294970700,4294971403,4294968843,4294970701,4294969116,4294969117,4294968589,4294968590,4294970702],t.eL)
-B.H7={alias:0,allScroll:1,basic:2,cell:3,click:4,contextMenu:5,copy:6,forbidden:7,grab:8,grabbing:9,help:10,move:11,none:12,noDrop:13,precise:14,progress:15,text:16,resizeColumn:17,resizeDown:18,resizeDownLeft:19,resizeDownRight:20,resizeLeft:21,resizeLeftRight:22,resizeRight:23,resizeRow:24,resizeUp:25,resizeUpDown:26,resizeUpLeft:27,resizeUpRight:28,resizeUpLeftDownRight:29,resizeUpRightDownLeft:30,verticalText:31,wait:32,zoomIn:33,zoomOut:34}
-B.GB=new A.bD(B.H7,["alias","all-scroll","default","cell","pointer","context-menu","copy","not-allowed","grab","grabbing","help","move","none","no-drop","crosshair","progress","text","col-resize","s-resize","sw-resize","se-resize","w-resize","ew-resize","e-resize","row-resize","n-resize","ns-resize","nw-resize","ne-resize","nwse-resize","nesw-resize","vertical-text","wait","zoom-in","zoom-out"],t.li)
+B.H8={alias:0,allScroll:1,basic:2,cell:3,click:4,contextMenu:5,copy:6,forbidden:7,grab:8,grabbing:9,help:10,move:11,none:12,noDrop:13,precise:14,progress:15,text:16,resizeColumn:17,resizeDown:18,resizeDownLeft:19,resizeDownRight:20,resizeLeft:21,resizeLeftRight:22,resizeRight:23,resizeRow:24,resizeUp:25,resizeUpDown:26,resizeUpLeft:27,resizeUpRight:28,resizeUpLeftDownRight:29,resizeUpRightDownLeft:30,verticalText:31,wait:32,zoomIn:33,zoomOut:34}
+B.GB=new A.bD(B.H8,["alias","all-scroll","default","cell","pointer","context-menu","copy","not-allowed","grab","grabbing","help","move","none","no-drop","crosshair","progress","text","col-resize","s-resize","sw-resize","se-resize","w-resize","ew-resize","e-resize","row-resize","n-resize","ns-resize","nw-resize","ne-resize","nwse-resize","nesw-resize","vertical-text","wait","zoom-in","zoom-out"],t.li)
 B.Kz=new A.Z(B.ao,!1,!1,!1,!1,B.k)
 B.K6=new A.Z(B.ao,!1,!0,!1,!1,B.k)
 B.K5=new A.Z(B.an,!1,!1,!1,!1,B.k)
@@ -75525,59 +75525,59 @@ B.DL=s([54,null,null,8589935158],t.Z)
 B.DM=s([55,null,null,8589935159],t.Z)
 B.DN=s([56,null,null,8589935160],t.Z)
 B.DP=s([57,null,null,8589935161],t.Z)
-B.Ek=s([8589934852,8589934852,8589934853,null],t.Z)
+B.Ej=s([8589934852,8589934852,8589934853,null],t.Z)
 B.Do=s([4294967555,null,4294967555,null],t.Z)
 B.Dp=s([4294968065,null,null,8589935154],t.Z)
 B.Dq=s([4294968066,null,null,8589935156],t.Z)
 B.Dr=s([4294968067,null,null,8589935158],t.Z)
 B.Ds=s([4294968068,null,null,8589935160],t.Z)
 B.Dx=s([4294968321,null,null,8589935157],t.Z)
-B.El=s([8589934848,8589934848,8589934849,null],t.Z)
+B.Ek=s([8589934848,8589934848,8589934849,null],t.Z)
 B.Dn=s([4294967423,null,null,8589935150],t.Z)
 B.Dt=s([4294968069,null,null,8589935153],t.Z)
 B.Dm=s([4294967309,null,null,8589935117],t.Z)
 B.Du=s([4294968070,null,null,8589935159],t.Z)
 B.Dy=s([4294968327,null,null,8589935152],t.Z)
-B.Em=s([8589934854,8589934854,8589934855,null],t.Z)
+B.El=s([8589934854,8589934854,8589934855,null],t.Z)
 B.Dv=s([4294968071,null,null,8589935155],t.Z)
 B.Dw=s([4294968072,null,null,8589935161],t.Z)
-B.En=s([8589934850,8589934850,8589934851,null],t.Z)
-B.rc=new A.cy(["*",B.Dz,"+",B.DA,"-",B.DB,".",B.DC,"/",B.DD,"0",B.DE,"1",B.DF,"2",B.DH,"3",B.DI,"4",B.DJ,"5",B.DK,"6",B.DL,"7",B.DM,"8",B.DN,"9",B.DP,"Alt",B.Ek,"AltGraph",B.Do,"ArrowDown",B.Dp,"ArrowLeft",B.Dq,"ArrowRight",B.Dr,"ArrowUp",B.Ds,"Clear",B.Dx,"Control",B.El,"Delete",B.Dn,"End",B.Dt,"Enter",B.Dm,"Home",B.Du,"Insert",B.Dy,"Meta",B.Em,"PageDown",B.Dv,"PageUp",B.Dw,"Shift",B.En],A.ak("cy<m,S<q?>>"))
+B.Em=s([8589934850,8589934850,8589934851,null],t.Z)
+B.rc=new A.cy(["*",B.Dz,"+",B.DA,"-",B.DB,".",B.DC,"/",B.DD,"0",B.DE,"1",B.DF,"2",B.DH,"3",B.DI,"4",B.DJ,"5",B.DK,"6",B.DL,"7",B.DM,"8",B.DN,"9",B.DP,"Alt",B.Ej,"AltGraph",B.Do,"ArrowDown",B.Dp,"ArrowLeft",B.Dq,"ArrowRight",B.Dr,"ArrowUp",B.Ds,"Clear",B.Dx,"Control",B.Ek,"Delete",B.Dn,"End",B.Dt,"Enter",B.Dm,"Home",B.Du,"Insert",B.Dy,"Meta",B.El,"PageDown",B.Dv,"PageUp",B.Dw,"Shift",B.Em],A.ak("cy<m,S<q?>>"))
 B.DO=s([B.mj,null,null,B.r_],t.L)
-B.EK=s([B.qM,null,null,B.r0],t.L)
+B.EJ=s([B.qM,null,null,B.r0],t.L)
 B.E6=s([B.qN,null,null,B.r1],t.L)
-B.Eo=s([B.qO,null,null,B.c3],t.L)
+B.En=s([B.qO,null,null,B.c3],t.L)
 B.Dg=s([B.qP,null,null,B.r2],t.L)
-B.ET=s([B.qQ,null,null,B.iM],t.L)
-B.ER=s([B.qR,null,null,B.dJ],t.L)
+B.ES=s([B.qQ,null,null,B.iM],t.L)
+B.EQ=s([B.qR,null,null,B.dJ],t.L)
 B.DV=s([B.qS,null,null,B.c4],t.L)
-B.EW=s([B.qT,null,null,B.dK],t.L)
-B.EQ=s([B.qU,null,null,B.c5],t.L)
+B.EV=s([B.qT,null,null,B.dK],t.L)
+B.EP=s([B.qU,null,null,B.c5],t.L)
 B.DS=s([B.qV,null,null,B.iN],t.L)
 B.Dj=s([B.qW,null,null,B.c6],t.L)
 B.E2=s([B.qX,null,null,B.dL],t.L)
-B.EL=s([B.qY,null,null,B.c7],t.L)
-B.EM=s([B.qZ,null,null,B.dM],t.L)
+B.EK=s([B.qY,null,null,B.c7],t.L)
+B.EL=s([B.qZ,null,null,B.dM],t.L)
 B.DW=s([B.dH,B.dH,B.f4,null],t.L)
-B.EU=s([B.f0,null,B.f0,null],t.L)
+B.ET=s([B.f0,null,B.f0,null],t.L)
 B.E9=s([B.bf,null,null,B.c4],t.L)
 B.Ea=s([B.b1,null,null,B.c5],t.L)
 B.Eb=s([B.b2,null,null,B.c6],t.L)
-B.EV=s([B.bg,null,null,B.c7],t.L)
-B.EO=s([B.iF,null,null,B.iN],t.L)
+B.EU=s([B.bg,null,null,B.c7],t.L)
+B.EN=s([B.iF,null,null,B.iN],t.L)
 B.DX=s([B.dG,B.dG,B.f3,null],t.L)
-B.Et=s([B.an,null,null,B.c3],t.L)
+B.Es=s([B.an,null,null,B.c3],t.L)
 B.Ec=s([B.c0,null,null,B.dJ],t.L)
 B.DR=s([B.f_,null,null,B.iL],t.L)
 B.Ed=s([B.c1,null,null,B.dL],t.L)
-B.EP=s([B.iG,null,null,B.iM],t.L)
+B.EO=s([B.iG,null,null,B.iM],t.L)
 B.DY=s([B.dI,B.dI,B.f5,null],t.L)
 B.Ee=s([B.dE,null,null,B.dK],t.L)
-B.Ew=s([B.dF,null,null,B.dM],t.L)
+B.Ev=s([B.dF,null,null,B.dM],t.L)
 B.DZ=s([B.c2,B.c2,B.cE,null],t.L)
-B.GG=new A.cy(["*",B.DO,"+",B.EK,"-",B.E6,".",B.Eo,"/",B.Dg,"0",B.ET,"1",B.ER,"2",B.DV,"3",B.EW,"4",B.EQ,"5",B.DS,"6",B.Dj,"7",B.E2,"8",B.EL,"9",B.EM,"Alt",B.DW,"AltGraph",B.EU,"ArrowDown",B.E9,"ArrowLeft",B.Ea,"ArrowRight",B.Eb,"ArrowUp",B.EV,"Clear",B.EO,"Control",B.DX,"Delete",B.Et,"End",B.Ec,"Enter",B.DR,"Home",B.Ed,"Insert",B.EP,"Meta",B.DY,"PageDown",B.Ee,"PageUp",B.Ew,"Shift",B.DZ],A.ak("cy<m,S<e?>>"))
-B.H5={KeyA:0,KeyB:1,KeyC:2,KeyD:3,KeyE:4,KeyF:5,KeyG:6,KeyH:7,KeyI:8,KeyJ:9,KeyK:10,KeyL:11,KeyM:12,KeyN:13,KeyO:14,KeyP:15,KeyQ:16,KeyR:17,KeyS:18,KeyT:19,KeyU:20,KeyV:21,KeyW:22,KeyX:23,KeyY:24,KeyZ:25,Digit1:26,Digit2:27,Digit3:28,Digit4:29,Digit5:30,Digit6:31,Digit7:32,Digit8:33,Digit9:34,Digit0:35,Minus:36,Equal:37,BracketLeft:38,BracketRight:39,Backslash:40,Semicolon:41,Quote:42,Backquote:43,Comma:44,Period:45,Slash:46}
-B.rd=new A.bD(B.H5,["a","b","c","d","e","f","g","h","i","j","k","l","m","n","o","p","q","r","s","t","u","v","w","x","y","z","1","2","3","4","5","6","7","8","9","0","-","=","[","]","\\",";","'","`",",",".","/"],t.li)
+B.GG=new A.cy(["*",B.DO,"+",B.EJ,"-",B.E6,".",B.En,"/",B.Dg,"0",B.ES,"1",B.EQ,"2",B.DV,"3",B.EV,"4",B.EP,"5",B.DS,"6",B.Dj,"7",B.E2,"8",B.EK,"9",B.EL,"Alt",B.DW,"AltGraph",B.ET,"ArrowDown",B.E9,"ArrowLeft",B.Ea,"ArrowRight",B.Eb,"ArrowUp",B.EU,"Clear",B.EN,"Control",B.DX,"Delete",B.Es,"End",B.Ec,"Enter",B.DR,"Home",B.Ed,"Insert",B.EO,"Meta",B.DY,"PageDown",B.Ee,"PageUp",B.Ev,"Shift",B.DZ],A.ak("cy<m,S<e?>>"))
+B.H6={KeyA:0,KeyB:1,KeyC:2,KeyD:3,KeyE:4,KeyF:5,KeyG:6,KeyH:7,KeyI:8,KeyJ:9,KeyK:10,KeyL:11,KeyM:12,KeyN:13,KeyO:14,KeyP:15,KeyQ:16,KeyR:17,KeyS:18,KeyT:19,KeyU:20,KeyV:21,KeyW:22,KeyX:23,KeyY:24,KeyZ:25,Digit1:26,Digit2:27,Digit3:28,Digit4:29,Digit5:30,Digit6:31,Digit7:32,Digit8:33,Digit9:34,Digit0:35,Minus:36,Equal:37,BracketLeft:38,BracketRight:39,Backslash:40,Semicolon:41,Quote:42,Backquote:43,Comma:44,Period:45,Slash:46}
+B.rd=new A.bD(B.H6,["a","b","c","d","e","f","g","h","i","j","k","l","m","n","o","p","q","r","s","t","u","v","w","x","y","z","1","2","3","4","5","6","7","8","9","0","-","=","[","]","\\",";","'","`",",",".","/"],t.li)
 B.H2={Abort:0,Again:1,AltLeft:2,AltRight:3,ArrowDown:4,ArrowLeft:5,ArrowRight:6,ArrowUp:7,AudioVolumeDown:8,AudioVolumeMute:9,AudioVolumeUp:10,Backquote:11,Backslash:12,Backspace:13,BracketLeft:14,BracketRight:15,BrightnessDown:16,BrightnessUp:17,BrowserBack:18,BrowserFavorites:19,BrowserForward:20,BrowserHome:21,BrowserRefresh:22,BrowserSearch:23,BrowserStop:24,CapsLock:25,Comma:26,ContextMenu:27,ControlLeft:28,ControlRight:29,Convert:30,Copy:31,Cut:32,Delete:33,Digit0:34,Digit1:35,Digit2:36,Digit3:37,Digit4:38,Digit5:39,Digit6:40,Digit7:41,Digit8:42,Digit9:43,DisplayToggleIntExt:44,Eject:45,End:46,Enter:47,Equal:48,Escape:49,Esc:50,F1:51,F10:52,F11:53,F12:54,F13:55,F14:56,F15:57,F16:58,F17:59,F18:60,F19:61,F2:62,F20:63,F21:64,F22:65,F23:66,F24:67,F3:68,F4:69,F5:70,F6:71,F7:72,F8:73,F9:74,Find:75,Fn:76,FnLock:77,GameButton1:78,GameButton10:79,GameButton11:80,GameButton12:81,GameButton13:82,GameButton14:83,GameButton15:84,GameButton16:85,GameButton2:86,GameButton3:87,GameButton4:88,GameButton5:89,GameButton6:90,GameButton7:91,GameButton8:92,GameButton9:93,GameButtonA:94,GameButtonB:95,GameButtonC:96,GameButtonLeft1:97,GameButtonLeft2:98,GameButtonMode:99,GameButtonRight1:100,GameButtonRight2:101,GameButtonSelect:102,GameButtonStart:103,GameButtonThumbLeft:104,GameButtonThumbRight:105,GameButtonX:106,GameButtonY:107,GameButtonZ:108,Help:109,Home:110,Hyper:111,Insert:112,IntlBackslash:113,IntlRo:114,IntlYen:115,KanaMode:116,KeyA:117,KeyB:118,KeyC:119,KeyD:120,KeyE:121,KeyF:122,KeyG:123,KeyH:124,KeyI:125,KeyJ:126,KeyK:127,KeyL:128,KeyM:129,KeyN:130,KeyO:131,KeyP:132,KeyQ:133,KeyR:134,KeyS:135,KeyT:136,KeyU:137,KeyV:138,KeyW:139,KeyX:140,KeyY:141,KeyZ:142,KeyboardLayoutSelect:143,Lang1:144,Lang2:145,Lang3:146,Lang4:147,Lang5:148,LaunchApp1:149,LaunchApp2:150,LaunchAssistant:151,LaunchControlPanel:152,LaunchMail:153,LaunchScreenSaver:154,MailForward:155,MailReply:156,MailSend:157,MediaFastForward:158,MediaPause:159,MediaPlay:160,MediaPlayPause:161,MediaRecord:162,MediaRewind:163,MediaSelect:164,MediaStop:165,MediaTrackNext:166,MediaTrackPrevious:167,MetaLeft:168,MetaRight:169,MicrophoneMuteToggle:170,Minus:171,NonConvert:172,NumLock:173,Numpad0:174,Numpad1:175,Numpad2:176,Numpad3:177,Numpad4:178,Numpad5:179,Numpad6:180,Numpad7:181,Numpad8:182,Numpad9:183,NumpadAdd:184,NumpadBackspace:185,NumpadClear:186,NumpadClearEntry:187,NumpadComma:188,NumpadDecimal:189,NumpadDivide:190,NumpadEnter:191,NumpadEqual:192,NumpadMemoryAdd:193,NumpadMemoryClear:194,NumpadMemoryRecall:195,NumpadMemoryStore:196,NumpadMemorySubtract:197,NumpadMultiply:198,NumpadParenLeft:199,NumpadParenRight:200,NumpadSubtract:201,Open:202,PageDown:203,PageUp:204,Paste:205,Pause:206,Period:207,Power:208,PrintScreen:209,PrivacyScreenToggle:210,Props:211,Quote:212,Resume:213,ScrollLock:214,Select:215,SelectTask:216,Semicolon:217,ShiftLeft:218,ShiftRight:219,ShowAllWindows:220,Slash:221,Sleep:222,Space:223,Super:224,Suspend:225,Tab:226,Turbo:227,Undo:228,WakeUp:229,ZoomToggle:230}
 B.vh=new A.j(458907)
 B.uY=new A.j(458873)
@@ -75810,8 +75810,8 @@ B.uZ=new A.j(458874)
 B.vu=new A.j(65667)
 B.vX=new A.j(786994)
 B.re=new A.bD(B.H2,[B.vh,B.uY,B.cM,B.cO,B.un,B.um,B.ul,B.uo,B.v5,B.v3,B.v4,B.tY,B.tV,B.tO,B.tT,B.tU,B.vx,B.vw,B.vS,B.vW,B.vT,B.vR,B.vV,B.vQ,B.vU,B.c9,B.tZ,B.uG,B.cK,B.dR,B.va,B.v0,B.v_,B.ui,B.tM,B.tD,B.tE,B.tF,B.tG,B.tH,B.tI,B.tJ,B.tK,B.tL,B.vv,B.vG,B.uj,B.tN,B.tS,B.j1,B.j1,B.u1,B.ua,B.ub,B.uc,B.uJ,B.uK,B.uL,B.uM,B.uN,B.uO,B.uP,B.u2,B.uQ,B.uR,B.uS,B.uT,B.uU,B.u3,B.u4,B.u5,B.u6,B.u7,B.u8,B.u9,B.v2,B.dQ,B.rD,B.rJ,B.rS,B.rT,B.rU,B.rV,B.rW,B.rX,B.rY,B.rK,B.rL,B.rM,B.rN,B.rO,B.rP,B.rQ,B.rR,B.rZ,B.t_,B.t0,B.t1,B.t2,B.t3,B.t4,B.t5,B.t6,B.t7,B.t8,B.t9,B.ta,B.tb,B.tc,B.uW,B.ug,B.rB,B.uf,B.uF,B.v7,B.v9,B.v8,B.td,B.te,B.tf,B.tg,B.th,B.ti,B.tj,B.tk,B.tl,B.tm,B.tn,B.to,B.tp,B.tq,B.tr,B.ts,B.tt,B.tu,B.tv,B.tw,B.tx,B.ty,B.tz,B.tA,B.tB,B.tC,B.w0,B.vc,B.vd,B.ve,B.vf,B.vg,B.vL,B.vK,B.vP,B.vM,B.vJ,B.vO,B.vZ,B.vY,B.w_,B.vB,B.vz,B.vy,B.vH,B.vA,B.vC,B.vI,B.vF,B.vD,B.vE,B.cN,B.dT,B.rI,B.tR,B.vb,B.fe,B.uD,B.uu,B.uv,B.uw,B.ux,B.uy,B.uz,B.uA,B.uB,B.uC,B.us,B.vl,B.vr,B.vs,B.v6,B.uE,B.up,B.ut,B.uI,B.vp,B.vo,B.vn,B.vm,B.vq,B.uq,B.vj,B.vk,B.ur,B.uV,B.uk,B.uh,B.v1,B.ue,B.u_,B.uH,B.ud,B.rH,B.vi,B.tX,B.rF,B.fd,B.uX,B.vN,B.tW,B.cL,B.dS,B.w1,B.u0,B.vt,B.tQ,B.rC,B.rE,B.tP,B.rG,B.uZ,B.vu,B.vX],A.ak("bD<m,j>"))
-B.H6={BU:0,DD:1,FX:2,TP:3,YD:4,ZR:5}
-B.br=new A.bD(B.H6,["MM","DE","FR","TL","YE","CD"],t.li)
+B.H7={BU:0,DD:1,FX:2,TP:3,YD:4,ZR:5}
+B.br=new A.bD(B.H7,["MM","DE","FR","TL","YE","CD"],t.li)
 B.HL=new A.j(458752)
 B.HM=new A.j(458753)
 B.HN=new A.j(458754)
@@ -75931,10 +75931,10 @@ B.cn=new A.l2(0,"start")
 B.bB=new A.yd(0,"start")
 B.cZ=new A.a67(1,"down")
 B.ar=new A.k(!0,null,null,null,null,null,null,B.ai,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.Q6=new A.b7("Step 1: Copy ticket",null,B.ar,null,null,null,null,null,null)
-B.PW=new A.b7("Step 2: Place order in your broker",null,null,null,null,null,null,null,null)
+B.Q7=new A.b7("Step 1: Copy ticket",null,B.ar,null,null,null,null,null,null)
+B.PX=new A.b7("Step 2: Place order in your broker",null,null,null,null,null,null,null,null)
 B.Qn=new A.b7("Step 3: Tap Placed here",null,null,null,null,null,null,null,null)
-B.E4=s([B.Q6,B.PW,B.Qn],t.p)
+B.E4=s([B.Q7,B.PX,B.Qn],t.p)
 B.Rz=new A.yc(10,8,B.bB,B.E4,null)
 B.HH=new A.dL(B.Rz,B.av,null)
 B.HJ=new A.kx(1/0)
@@ -76087,16 +76087,16 @@ B.cT=new A.x6(0,"none")
 B.ww=new A.x6(1,"valid")
 B.wx=new A.x6(2,"invalid")
 B.wy=new A.dI([B.bh,B.fb,B.iZ],A.ak("dI<ja>"))
-B.H9={XAUUSD247:0,BTCUSD:1,ETHUSD:2}
-B.JG=new A.dE(B.H9,3,t.fF)
+B.H4={XAUUSD247:0,BTCUSD:1,ETHUSD:2,SOLUSD:3}
+B.JG=new A.dE(B.H4,4,t.fF)
 B.JH=new A.dI([10,11,12,13,133,8232,8233],t.Ih)
 B.H0={serif:0,"sans-serif":1,monospace:2,cursive:3,fantasy:4,"system-ui":5,math:6,emoji:7,fangsong:8}
 B.JI=new A.dE(B.H0,9,t.fF)
 B.H_={"canvaskit.js":0}
 B.JJ=new A.dE(B.H_,1,t.fF)
 B.JK=new A.dI([B.j3,B.dU,B.cP,B.cR,B.bu],t.Lu)
-B.H8={click:0,keyup:1,keydown:2,mouseup:3,mousedown:4,pointerdown:5,pointerup:6}
-B.JL=new A.dE(B.H8,7,t.fF)
+B.H9={click:0,keyup:1,keydown:2,mouseup:3,mousedown:4,pointerdown:5,pointerup:6}
+B.JL=new A.dE(B.H9,7,t.fF)
 B.JM=new A.dI([B.aq,B.ak,B.bj],A.ak("dI<ec>"))
 B.JO=new A.dE(B.aC,0,A.ak("dE<Ud<c7>>"))
 B.JP=new A.dE(B.aC,0,A.ak("dE<dZ>"))
@@ -76191,11 +76191,11 @@ B.KK=new A.F(34,22)
 B.cd=new A.d6(0,0,null,null)
 B.KO=new A.d6(16,null,null,null)
 B.fD=new A.k(!0,null,null,null,null,null,18,B.ai,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.Q8=new A.b7("No ready trade chart",null,B.fD,null,null,null,null,null,null)
+B.Q9=new A.b7("No ready trade chart",null,B.fD,null,null,null,null,null,null)
 B.aD=new A.d6(null,6,null,null)
-B.PT=new A.b7("Entry, SL, and TP levels appear here only when the same valid trade is visible in Ready to place.",null,null,null,null,null,null,null,null)
-B.Ei=s([B.Q8,B.aD,B.PT],t.p)
-B.Bf=new A.ty(B.aP,B.t,B.y,B.N,null,B.cZ,null,0,B.Ei,null)
+B.PU=new A.b7("Entry, SL, and TP levels appear here only when the same valid trade is visible in Ready to place.",null,null,null,null,null,null,null,null)
+B.Eh=s([B.Q9,B.aD,B.PU],t.p)
+B.Bf=new A.ty(B.aP,B.t,B.y,B.N,null,B.cZ,null,0,B.Eh,null)
 B.HI=new A.dL(B.Bf,B.av,null)
 B.KP=new A.d6(null,150,B.HI,null)
 B.wW=new A.d6(8,null,null,null)
@@ -76554,23 +76554,23 @@ B.OW=new A.k(!0,B.m,null,".AppleSystemUIFont",null,null,null,null,null,null,null
 B.M0=new A.k(!0,B.m,null,".AppleSystemUIFont",null,null,null,null,null,null,null,null,null,null,null,null,null,B.e,null,null,null,"blackRedwoodCity labelSmall",null,null,null,null)
 B.PP=new A.d7(B.ND,B.MH,B.NE,B.Ob,B.Ml,B.Ms,B.N_,B.NZ,B.Ne,B.OI,B.LQ,B.Mb,B.OD,B.OW,B.M0)
 B.PQ=new A.b7("Settings",null,B.ar,null,null,null,null,null,null)
-B.PR=new A.b7("Desks",null,B.ar,null,null,null,null,null,null)
-B.PS=new A.b7("Prices are Yahoo Finance, not an Exness quote. Trades that overlap in time each use the full account, so this compares the plans. It is not a promise of profit. No order is sent.",null,null,null,null,null,null,null,null)
-B.PU=new A.b7("Alert sound",null,B.ar,null,null,null,null,null,null)
-B.PV=new A.b7("Alerts",null,B.ar,null,null,null,null,null,null)
+B.PR=new A.b7("Sat\u2013Sun PKT: XAUUSD247, BTC, ETH, SOL only",null,null,null,null,null,null,null,null)
+B.PS=new A.b7("Desks",null,B.ar,null,null,null,null,null,null)
+B.PT=new A.b7("Prices are Yahoo Finance, not an Exness quote. Trades that overlap in time each use the full account, so this compares the plans. It is not a promise of profit. No order is sent.",null,null,null,null,null,null,null,null)
+B.PV=new A.b7("Alert sound",null,B.ar,null,null,null,null,null,null)
+B.PW=new A.b7("Alerts",null,B.ar,null,null,null,null,null,null)
 B.OE=new A.k(!0,B.bc,null,null,null,null,null,B.ai,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.PX=new A.b7("Update",null,B.OE,null,null,null,null,null,null)
-B.PY=new A.b7("Chrome: menu \u22ee \u2192 Cast, save, and share \u2192 Install page\u2026 after you are signed in. Safari Mac: File \u2192 Add to Dock.",null,B.cW,B.e7,null,null,null,null,null)
-B.PZ=new A.b7("SL updated",null,null,null,null,null,null,null,null)
-B.Q_=new A.b7("A target is the furthest of TP1, TP2, and TP3 reached before the stop. If one candle touches both, it counts as a stop.",null,null,null,null,null,null,null,null)
-B.Q0=new A.b7("Step 1 \xb7 Copy ticket",null,null,null,null,null,null,null,null)
-B.Q1=new A.b7("You place the order. Nothing is sent to a broker.",null,null,null,null,null,null,null,null)
-B.Q2=new A.b7("Try again",null,null,null,null,null,null,null,null)
-B.Q3=new A.b7("Step 2 \xb7 Open chart",null,null,null,null,null,null,null,null)
-B.Q4=new A.b7("Reject \xb7 stop alerts for this ticket",null,null,null,null,null,null,null,null)
-B.Q5=new A.b7("Once TP1 is hit, the stop moves to entry. Once TP2 is hit, the stop moves to TP1, so the trade can still reach TP3.",null,null,null,null,null,null,null,null)
-B.Q7=new A.b7("Same backtest on the other desks",null,null,null,null,null,null,null,null)
-B.Q9=new A.b7("Sat\u2013Sun PKT: XAUUSD247, BTCUSD, ETHUSD only",null,null,null,null,null,null,null,null)
+B.PY=new A.b7("Update",null,B.OE,null,null,null,null,null,null)
+B.PZ=new A.b7("Chrome: menu \u22ee \u2192 Cast, save, and share \u2192 Install page\u2026 after you are signed in. Safari Mac: File \u2192 Add to Dock.",null,B.cW,B.e7,null,null,null,null,null)
+B.Q_=new A.b7("SL updated",null,null,null,null,null,null,null,null)
+B.Q0=new A.b7("A target is the furthest of TP1, TP2, and TP3 reached before the stop. If one candle touches both, it counts as a stop.",null,null,null,null,null,null,null,null)
+B.Q1=new A.b7("Step 1 \xb7 Copy ticket",null,null,null,null,null,null,null,null)
+B.Q2=new A.b7("You place the order. Nothing is sent to a broker.",null,null,null,null,null,null,null,null)
+B.Q3=new A.b7("Try again",null,null,null,null,null,null,null,null)
+B.Q4=new A.b7("Step 2 \xb7 Open chart",null,null,null,null,null,null,null,null)
+B.Q5=new A.b7("Reject \xb7 stop alerts for this ticket",null,null,null,null,null,null,null,null)
+B.Q6=new A.b7("Once TP1 is hit, the stop moves to entry. Once TP2 is hit, the stop moves to TP1, so the trade can still reach TP3.",null,null,null,null,null,null,null,null)
+B.Q8=new A.b7("Same backtest on the other desks",null,null,null,null,null,null,null,null)
 B.Qb=new A.b7("Old tickets stay here after they leave Ready to place.",null,B.ch,null,null,null,null,null,null)
 B.Qc=new A.b7("Allow alerts",null,null,null,null,null,null,null,null)
 B.Qd=new A.b7("Brighter levels were touched more often. A ready trade sweeps one of the hotter levels, not a single swing.",null,null,null,null,null,null,null,null)
