@@ -83,9 +83,28 @@
       sound: function (name) {
         var Context = window.AudioContext || window.webkitAudioContext;
         if (!Context) return;
+        var choice = String(name || "siren");
+        var now = Date.now();
+        // Flutter + SW may both request audio — keep one siren, not two.
+        if (window.liquidityAlerts._lastSoundAt && now - window.liquidityAlerts._lastSoundAt < 8000 && window.liquidityAlerts._lastSoundName === choice) {
+          return;
+        }
+        window.liquidityAlerts._lastSoundAt = now;
+        window.liquidityAlerts._lastSoundName = choice;
         var audio = window.liquidityAlerts._audio || new Context();
         window.liquidityAlerts._audio = audio;
-        if (audio.state === "suspended") audio.resume();
+        var start = function () {
+          if (audio.state === "suspended") {
+            audio.resume().then(function () { window.liquidityAlerts._playTone(choice); }).catch(function () {});
+            return;
+          }
+          window.liquidityAlerts._playTone(choice);
+        };
+        start();
+      },
+      _playTone: function (choice) {
+        var audio = window.liquidityAlerts._audio;
+        if (!audio) return;
         function tone(frequency, at, length, type, peak) {
           var osc = audio.createOscillator();
           var gain = audio.createGain();
@@ -99,7 +118,6 @@
           osc.start(audio.currentTime + at);
           osc.stop(audio.currentTime + at + length + 0.02);
         }
-        var choice = String(name || "siren");
         if (choice === "bell") {
           tone(880, 0, 0.55, "sine", 0.09);
           tone(1760, 0, 0.32, "triangle", 0.025);
@@ -129,10 +147,19 @@
         // siren: louder airport / danger-style alarm (~18s)
         for (var i = 0; i < 16; i += 1) {
           var at = i * 1.1;
-          tone(920, at, 0.5, "square", 0.28);
-          tone(560, at + 0.5, 0.5, "square", 0.28);
-          tone(1100, at + 0.08, 0.28, "sawtooth", 0.12);
-          tone(480, at + 0.58, 0.22, "sawtooth", 0.1);
+          tone(920, at, 0.5, "square", 0.32);
+          tone(560, at + 0.5, 0.5, "square", 0.32);
+          tone(1100, at + 0.08, 0.28, "sawtooth", 0.14);
+          tone(480, at + 0.58, 0.22, "sawtooth", 0.12);
+        }
+      },
+      unlockAudio: function () {
+        var Context = window.AudioContext || window.webkitAudioContext;
+        if (!Context) return;
+        window.liquidityAlerts._audio = window.liquidityAlerts._audio || new Context();
+        var audio = window.liquidityAlerts._audio;
+        if (audio.state === "suspended") {
+          audio.resume().catch(function () {});
         }
       },
       notify: function (title, body, tag) {
@@ -246,6 +273,7 @@
         if ("Notification" in window && Notification.permission === "default") {
           try { await Notification.requestPermission(); } catch (error) {}
         }
+        if (window.liquidityAlerts && window.liquidityAlerts.unlockAudio) window.liquidityAlerts.unlockAudio();
         var Context = window.AudioContext || window.webkitAudioContext;
         if (Context) {
           window.liquidityAlerts._audio = window.liquidityAlerts._audio || new Context();
@@ -277,12 +305,20 @@
     };
     document.addEventListener("visibilitychange", function () {
       if (document.visibilityState === "visible") {
+        if (window.liquidityAlerts && window.liquidityAlerts.unlockAudio) window.liquidityAlerts.unlockAudio();
         if (window.liquidityAlerts && window.liquidityAlerts.forcePing) window.liquidityAlerts.forcePing();
         if (window.liquidityWatch && window.liquidityWatch._wanted) window.liquidityWatch._armLock();
       }
     });
     window.addEventListener("focus", function () {
+      if (window.liquidityAlerts && window.liquidityAlerts.unlockAudio) window.liquidityAlerts.unlockAudio();
       if (window.liquidityAlerts && window.liquidityAlerts.forcePing) window.liquidityAlerts.forcePing();
+    });
+    // Browsers block AudioContext until a gesture — unlock on first tap/key.
+    ["pointerdown", "keydown", "touchstart"].forEach(function (eventName) {
+      window.addEventListener(eventName, function unlockOnce() {
+        if (window.liquidityAlerts && window.liquidityAlerts.unlockAudio) window.liquidityAlerts.unlockAudio();
+      }, { capture: true, passive: true });
     });
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.addEventListener("message", function (event) {
@@ -323,15 +359,15 @@
         var regs = await navigator.serviceWorker.getRegistrations();
         for (var i = 0; i < regs.length; i += 1) {
           var script = (regs[i].active && regs[i].active.scriptURL) || (regs[i].installing && regs[i].installing.scriptURL) || "";
-          if (script.indexOf("sw.v13.js") === -1) {
+          if (script.indexOf("sw.v14.js") === -1) {
             await regs[i].unregister();
           }
         }
-        var registration = await navigator.serviceWorker.register("sw.v13.js", { type: "module", scope: "./" });
+        var registration = await navigator.serviceWorker.register("sw.v14.js", { type: "module", scope: "./" });
         await navigator.serviceWorker.ready;
         if (!navigator.serviceWorker.controller) {
-          if (!sessionStorage.getItem("liquiditypro-sw-v13")) {
-            sessionStorage.setItem("liquiditypro-sw-v13", "1");
+          if (!sessionStorage.getItem("liquiditypro-sw-v14")) {
+            sessionStorage.setItem("liquiditypro-sw-v14", "1");
             location.reload();
             return;
           }
