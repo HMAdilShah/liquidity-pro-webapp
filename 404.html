@@ -83,6 +83,7 @@
       sound: function (name) {
         var Context = window.AudioContext || window.webkitAudioContext;
         if (!Context) return;
+        if (window.liquidityAlerts._mutedUntil && Date.now() < window.liquidityAlerts._mutedUntil) return;
         var choice = String(name || "siren");
         var now = Date.now();
         // Flutter + SW may both request audio — keep one siren, not two.
@@ -102,9 +103,21 @@
         };
         start();
       },
+      stopSound: function () {
+        var nodes = window.liquidityAlerts._activeNodes || [];
+        for (var i = 0; i < nodes.length; i += 1) {
+          try { nodes[i].stop(0); } catch (error) {}
+          try { nodes[i].disconnect(); } catch (error) {}
+        }
+        window.liquidityAlerts._activeNodes = [];
+        // Block echo / SW re-fire for a short window after the user acknowledges.
+        window.liquidityAlerts._mutedUntil = Date.now() + 1500;
+        window.liquidityAlerts._lastSoundAt = Date.now();
+      },
       _playTone: function (choice) {
         var audio = window.liquidityAlerts._audio;
         if (!audio) return;
+        window.liquidityAlerts._activeNodes = window.liquidityAlerts._activeNodes || [];
         function tone(frequency, at, length, type, peak) {
           var osc = audio.createOscillator();
           var gain = audio.createGain();
@@ -117,6 +130,8 @@
           gain.connect(audio.destination);
           osc.start(audio.currentTime + at);
           osc.stop(audio.currentTime + at + length + 0.02);
+          window.liquidityAlerts._activeNodes.push(osc);
+          window.liquidityAlerts._activeNodes.push(gain);
         }
         if (choice === "bell") {
           tone(880, 0, 0.55, "sine", 0.09);
