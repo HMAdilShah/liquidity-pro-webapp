@@ -82444,11 +82444,11 @@ P2(a){var s,r=a.h(0,"action"),q=r==null?null:J.a3(r)
 if(q!=="BUY"&&q!=="SELL")return!1
 if(a.h(0,"entry")==null||a.h(0,"stop")==null)return!1
 if(J.d(a.h(0,"fresh"),!1))return!1
-if(J.d(a.h(0,"order_valid"),!1))return!1
+if(this.wO(a))return!1
 r=a.h(0,"manage_stage")
 s=r==null?null:J.a3(r)
-if(s==="aim_be"||s==="aim_tp3")return!1
-if(this.wO(a))return!1
+if(s==="aim_be"||s==="aim_tp3")return!0
+if(J.d(a.h(0,"order_valid"),!1))return!1
 return!0},
 PP(a){var s,r,q,p,o,n,m,l,k,j=this
 for(s=J.bg(a),r=j.db,q=j.cy,p=j.fr,o=!1;s.q();){n=s.gM()
