@@ -130,7 +130,7 @@ function isReadyNow(alert, config) {
   const position = alert.style === "position";
   const closeMs = position ? 24 * 60 * 60 * 1000 : 15 * 60 * 1000;
   // Keep in sync with Home ready window so sirens and cards expire together.
-  const readyMs = position ? 3 * 24 * 60 * 60 * 1000 : 40 * 60 * 1000;
+  const readyMs = position ? 3 * 24 * 60 * 60 * 1000 : 75 * 60 * 1000;
   if (Number.isFinite(setup) && Date.now() - (setup + closeMs) > readyMs) return false;
   return true;
 }
