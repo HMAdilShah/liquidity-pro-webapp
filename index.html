@@ -259,7 +259,7 @@
         if (window.liquidityAlerts && window.liquidityAlerts.armCandleChecks) window.liquidityAlerts.armCandleChecks();
         if (this._timer) clearInterval(this._timer);
         var self = this;
-        this._timer = setInterval(function () { self._ping(); }, 4000);
+        this._timer = setInterval(function () { self._ping(); }, 3000);
         return this.status();
       },
       stop: function () {
@@ -323,15 +323,15 @@
         var regs = await navigator.serviceWorker.getRegistrations();
         for (var i = 0; i < regs.length; i += 1) {
           var script = (regs[i].active && regs[i].active.scriptURL) || (regs[i].installing && regs[i].installing.scriptURL) || "";
-          if (script.indexOf("sw.v12.js") === -1) {
+          if (script.indexOf("sw.v13.js") === -1) {
             await regs[i].unregister();
           }
         }
-        var registration = await navigator.serviceWorker.register("sw.v12.js", { type: "module", scope: "./" });
+        var registration = await navigator.serviceWorker.register("sw.v13.js", { type: "module", scope: "./" });
         await navigator.serviceWorker.ready;
         if (!navigator.serviceWorker.controller) {
-          if (!sessionStorage.getItem("liquiditypro-sw-v12")) {
-            sessionStorage.setItem("liquiditypro-sw-v12", "1");
+          if (!sessionStorage.getItem("liquiditypro-sw-v13")) {
+            sessionStorage.setItem("liquiditypro-sw-v13", "1");
             location.reload();
             return;
           }
