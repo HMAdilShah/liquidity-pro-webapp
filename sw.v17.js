@@ -1,4 +1,4 @@
-/* liquiditypro-sw v17 — refresh scanner module for timely tickets */
+/* liquiditypro-sw v18 — start Pages before warming market feeds */
 import { handle as handleApi } from "./lib/observer.js";
 
 const DB = "liquiditypro-alerts";
@@ -7,30 +7,12 @@ self.addEventListener("install", (event) => {
   event.waitUntil(self.skipWaiting());
 });
 
-async function warmAlertApi() {
-  const base = self.registration.scope;
-  const paths = String(self.location.hostname || "").endsWith("github.io")
-    ? ["api/health", "api/alerts", "api/observer?style=all&trail=1"]
-    : ["api/alerts"];
-  for (const path of paths) {
-    try {
-      await handleApi(new Request(new URL(path, base)));
-    } catch (_) {
-      try {
-        await fetch(new URL(path, base), { cache: "no-store" });
-      } catch (_) {}
-    }
-  }
-}
-
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     (async () => {
       const keys = await caches.keys();
       await Promise.all(keys.map((key) => caches.delete(key)));
       await self.clients.claim();
-      await warmAlertApi();
-      await runCheckSignals();
     })(),
   );
 });
