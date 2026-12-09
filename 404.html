@@ -14,7 +14,7 @@
     This is a placeholder for base href that will be replaced by the value of
     the `--base-href` argument provided to `flutter build`.
   -->
-  <base href="/liquidity-pro-webapp/">
+  <base href="/">
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
@@ -80,14 +80,25 @@
         if (registration.active) registration.active.postMessage({ type: "check" });
         return permission;
       },
-      sound: function (name) {
+      audioState: function () {
+        var audio = window.liquidityAlerts._audio;
+        if (!audio) return "locked";
+        return audio.state === "running" ? "running" : "locked";
+      },
+      sound: function (name, signalId) {
         var Context = window.AudioContext || window.webkitAudioContext;
         if (!Context) return;
         if (window.liquidityAlerts._mutedUntil && Date.now() < window.liquidityAlerts._mutedUntil) return;
         var choice = String(name || "siren");
         var now = Date.now();
-        // Flutter + SW may both request audio — keep one siren, not two.
-        if (window.liquidityAlerts._lastSoundAt && now - window.liquidityAlerts._lastSoundAt < 8000 && window.liquidityAlerts._lastSoundName === choice) {
+        var id = signalId ? String(signalId) : "";
+        if (id) {
+          var played = window.liquidityAlerts._playedIds || {};
+          window.liquidityAlerts._playedIds = played;
+          // Same ticket from Flutter and the service worker shares one siren.
+          if (played[id] && now - played[id] < 8000) return;
+          played[id] = now;
+        } else if (window.liquidityAlerts._lastSoundAt && now - window.liquidityAlerts._lastSoundAt < 1200 && window.liquidityAlerts._lastSoundName === choice) {
           return;
         }
         window.liquidityAlerts._lastSoundAt = now;
@@ -132,6 +143,10 @@
           osc.stop(audio.currentTime + at + length + 0.02);
           window.liquidityAlerts._activeNodes.push(osc);
           window.liquidityAlerts._activeNodes.push(gain);
+        }
+        if (choice === "beep") {
+          tone(880, 0, 0.13, "sine", 0.055);
+          return;
         }
         if (choice === "bell") {
           tone(880, 0, 0.55, "sine", 0.09);
@@ -219,6 +234,39 @@
       _dismissHandler: null,
       setDismissHandler: function (fn) {
         this._dismissHandler = typeof fn === "function" ? fn : null;
+      },
+      _signalHandler: null,
+      _pendingSignals: [],
+      setSignalHandler: function (fn) {
+        this._signalHandler = typeof fn === "function" ? fn : null;
+        if (!this._signalHandler) return;
+        var queued = this._pendingSignals || [];
+        this._pendingSignals = [];
+        for (var i = 0; i < queued.length; i += 1) {
+          this._signalHandler(queued[i].ids, queued[i].sound);
+        }
+      },
+      queueSignals: function (ids, sound) {
+        var list = Array.isArray(ids) ? ids.filter(Boolean) : [];
+        if (!list.length) return;
+        var payloadIds = list.join(",");
+        var payloadSound = String(sound || "siren");
+        if (this._signalHandler) {
+          try { this._signalHandler(payloadIds, payloadSound); } catch (error) {}
+          return;
+        }
+        this._pendingSignals = this._pendingSignals || [];
+        this._pendingSignals.push({ ids: payloadIds, sound: payloadSound });
+      },
+      publishBoard: function (payload) {
+        var parsed = null;
+        try { parsed = JSON.parse(String(payload || "")); } catch (error) { return; }
+        var message = { type: "board", board: parsed };
+        var controller = navigator.serviceWorker && navigator.serviceWorker.controller;
+        if (controller) controller.postMessage(message);
+        else if ("serviceWorker" in navigator) navigator.serviceWorker.ready.then(function (registration) {
+          if (registration.active) registration.active.postMessage(message);
+        });
       },
       applyWorkerDismiss: function (id) {
         if (!id || !this._dismissHandler) return;
@@ -349,10 +397,11 @@
           window.liquidityAlerts._watchStatus = event.data;
           return;
         }
-        if (event.data.type !== "play-alert") return;
-        // SW already schedules the 12s echo — play once here only.
-        if (window.liquidityAlerts && window.liquidityAlerts.sound) {
-          window.liquidityAlerts.sound(event.data.sound || "siren");
+        if (event.data.type !== "play-alert" && event.data.type !== "signal-due") return;
+        // The page plays only after the matching card frame. Never start audio here.
+        var ids = event.data.ids || (event.data.id ? [event.data.id] : []);
+        if (window.liquidityAlerts && window.liquidityAlerts.queueSignals) {
+          window.liquidityAlerts.queueSignals(ids, event.data.sound || "siren");
         }
       });
     }
@@ -374,15 +423,17 @@
         var regs = await navigator.serviceWorker.getRegistrations();
         for (var i = 0; i < regs.length; i += 1) {
           var script = (regs[i].active && regs[i].active.scriptURL) || (regs[i].installing && regs[i].installing.scriptURL) || "";
-          if (script.indexOf("sw.v19.js") === -1) {
+          if (script.indexOf("sw.v24.js") === -1) {
             await regs[i].unregister();
           }
         }
-        var registration = await navigator.serviceWorker.register("sw.v19.js", { type: "module", scope: "./" });
+        var registration = await navigator.serviceWorker.register("sw.v24.js", { type: "module", scope: "./" });
         await navigator.serviceWorker.ready;
-        if (!navigator.serviceWorker.controller) {
-          if (!sessionStorage.getItem("liquiditypro-sw-v19")) {
-            sessionStorage.setItem("liquiditypro-sw-v19", "1");
+        var controller = navigator.serviceWorker.controller;
+        var currentController = controller && controller.scriptURL.indexOf("sw.v24.js") !== -1;
+        if (!currentController) {
+          if (!sessionStorage.getItem("liquiditypro-sw-v24")) {
+            sessionStorage.setItem("liquiditypro-sw-v24", "1");
             location.reload();
             return;
           }

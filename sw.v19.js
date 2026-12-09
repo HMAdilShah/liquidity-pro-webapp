@@ -1,4 +1,4 @@
-/* liquiditypro-sw v18 — start Pages before warming market feeds */
+/* liquiditypro-sw v20 — local observer API on Vercel static hosting */
 import { handle as handleApi } from "./lib/observer.js";
 
 const DB = "liquiditypro-alerts";
@@ -17,8 +17,9 @@ self.addEventListener("activate", (event) => {
   );
 });
 
-function isGitHubPages() {
-  return String(self.location.hostname || "").endsWith("github.io");
+function isStaticDeployment() {
+  const host = String(self.location.hostname || "").toLowerCase();
+  return host.endsWith("github.io") || host.endsWith("vercel.app");
 }
 
 function apiRequestFromEvent(event) {
@@ -35,7 +36,7 @@ function apiRequestFromEvent(event) {
 self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   if (url.pathname.indexOf("/api/") !== -1) {
-    if (isGitHubPages()) {
+    if (isStaticDeployment()) {
       event.respondWith(
         handleApi(apiRequestFromEvent(event)).catch(() =>
           new Response(
