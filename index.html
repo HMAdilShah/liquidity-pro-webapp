@@ -148,6 +148,11 @@
           tone(880, 0, 0.13, "sine", 0.055);
           return;
         }
+        if (choice === "short") {
+          tone(988, 0, 0.09, "square", 0.2);
+          tone(1318, 0.13, 0.1, "square", 0.16);
+          return;
+        }
         if (choice === "bell") {
           tone(880, 0, 0.55, "sine", 0.09);
           tone(1760, 0, 0.32, "triangle", 0.025);
