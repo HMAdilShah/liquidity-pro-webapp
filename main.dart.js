@@ -86193,44 +86193,48 @@ return r},
 TD(){var s=this,r=J.qN(s.e,s.gQR()),q=r.$ti.i("ao<p.E>"),p=A.T(new A.ao(r,new A.als(s),q),q.i("p.E"))
 s.ST(p)
 return p},
-ajN(a){var s,r,q,p,o,n,m,l,k,j=this,i=null,h=j.pD(j.e),g=t.p,f=A.b([],g)
-if(a===1)B.b.N(f,new A.a9(h,j.gajS(),A.Y(h).i("a9<1,f>")))
-else for(s=0;s<h.length;s+=a){r=A.b([],g)
-for(q=0;q<a;++q){p=A.b([],g)
+ajN(a){var s,r,q,p,o,n,m,l,k,j,i=this,h=null,g=i.pD(i.e),f=t.p,e=A.b([],f)
+if(a===1)B.b.N(e,new A.a9(g,i.gajS(),A.Y(g).i("a9<1,f>")))
+else for(s=0;s<g.length;s+=a){r=A.b([],f)
+for(q=0;q<a;++q){p=A.b([],f)
 if(q>0)p.push(B.iv)
 o=s+q
-p.push(new A.xW(1,B.ky,o<h.length?j.Gl(h[o],!1):B.a7,i))
-B.b.N(r,p)}f.push(new A.bF(B.hm,A.eL(r,B.L,B.r,B.x,0),i))}r=j.p1
-n=r==null?i:j.FH(r)
-if(j.ghq())if(j.gty()){r=j.a.r?"Home \xb7 weekend session: XAUUSD247, BTCUSD, ETHUSD, and SOLUSD.":"Home \xb7 weekend session is off."
-m=r}else m="Home \xb7 newest ready tickets. Trailing SL/TP stays in the right panel."
-else if(j.gty()){r=j.a.r?"This desk \xb7 weekend session on.":"This desk \xb7 weekend session off."
-m=r}else m="This desk \xb7 newest ready first. Trailing updates stay on the right."
-r=j.ghq()
-p=""+h.length
-p=A.a4(r?"Ready \xb7 "+p:"Ready \xb7 "+p,i,i,i,B.Si,i,i)
+p.push(new A.xW(1,B.ky,o<g.length?i.Gl(g[o],!1):B.a7,h))
+B.b.N(r,p)}e.push(new A.bF(B.hm,A.eL(r,B.L,B.r,B.x,0),h))}r=i.p1
+n=r==null?h:i.FH(r)
+r=i.d
+if(r==null)m=h
+else{r=r.h(0,"book_label")
+m=r==null?h:J.V(r)}if(m!=null&&m.length!==0)l=m
+else if(i.ghq()){if(i.gty())r=i.a.r?"Home \xb7 weekend session: XAUUSD247, BTCUSD, ETHUSD, and SOLUSD.":"Home \xb7 weekend session is off."
+else r="Home \xb7 newest ready tickets. Trailing SL/TP stays in the right panel."
+l=r}else{if(i.gty())r=i.a.r?"This desk \xb7 weekend session on.":"This desk \xb7 weekend session off."
+else r="This desk \xb7 newest ready first. Trailing updates stay on the right."
+l=r}r=i.ghq()
+p=""+g.length
+p=A.a4(r?"Ready \xb7 "+p:"Ready \xb7 "+p,h,h,h,B.Si,h,h)
 r=n==null?"":"Cleared "+n+". "
-r=A.a4(m+" "+r+"Newest first.",i,i,i,B.lT,i,i)
-o=j.ghq()
-l=j.a
-l=A.b([new A.dM(o?""+l.f.a+" DESKS":l.d.toUpperCase(),"live",i)],g)
-if(j.gty()){o=j.a.r
-k=o?"WEEKEND ON":"WEEKEND OFF"
-l.push(new A.dM(k,o?"live":"muted",i))}l.push(B.QF)
-o=A.fm(l,B.bS,4,6)
-l=A.eU(A.a4("Copy \u2192 place in broker \u2192 Placed",i,i,i,B.TU,i,i),1)
-k=J.lA(j.e)&&j.p1!=null?i:j.ga78()
-k=A.b([p,B.lJ,r,B.av,o,B.av,A.eL(A.b([l,A.L8(B.Ay,k,A.ti(i,i,i,i,i,i,i,i,i,i,i,i,B.cX,i,i,i,i,i,i,B.c6))],g),B.a5,B.r,B.x,0),B.av],g)
-if(h.length===0)k.push(new A.eg(A.bX(A.b([B.W8,B.aG,A.a4(j.a8X(),i,i,i,B.lT,i,i)],g),B.L,B.r,B.x),B.eQ,i))
-B.b.N(k,f)
-k.push(j.aja())
-k.push(B.aR)
-k.push(j.adL())
-k.push(B.aR)
-k.push(j.a5l())
-k.push(B.aR)
-k.push(j.adR(h))
-return A.bX(k,B.L,B.r,B.x)},
+r=A.a4(l+" "+r+"Newest first.",h,h,h,B.lT,h,h)
+o=i.ghq()
+k=i.a
+k=A.b([new A.dM(o?""+k.f.a+" DESKS":k.d.toUpperCase(),"live",h)],f)
+if(i.gty()){o=i.a.r
+j=o?"WEEKEND ON":"WEEKEND OFF"
+k.push(new A.dM(j,o?"live":"muted",h))}k.push(B.QF)
+o=A.fm(k,B.bS,4,6)
+k=A.eU(A.a4("Copy \u2192 place in broker \u2192 Placed",h,h,h,B.TU,h,h),1)
+j=J.lA(i.e)&&i.p1!=null?h:i.ga78()
+j=A.b([p,B.lJ,r,B.av,o,B.av,A.eL(A.b([k,A.L8(B.Ay,j,A.ti(h,h,h,h,h,h,h,h,h,h,h,h,B.cX,h,h,h,h,h,h,B.c6))],f),B.a5,B.r,B.x,0),B.av],f)
+if(g.length===0)j.push(new A.eg(A.bX(A.b([B.W8,B.aG,A.a4(i.a8X(),h,h,h,B.lT,h,h)],f),B.L,B.r,B.x),B.eQ,h))
+B.b.N(j,e)
+j.push(i.aja())
+j.push(B.aR)
+j.push(i.adL())
+j.push(B.aR)
+j.push(i.a5l())
+j.push(B.aR)
+j.push(i.adR(g))
+return A.bX(j,B.L,B.r,B.x)},
 aja(){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2,a3=null,a4="closed",a5="average_r",a6="win_rate"
 if(!this.cx)return B.a7
 s=this.ajb()

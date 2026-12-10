@@ -30,6 +30,15 @@
   <link rel="icon" type="image/png" href="favicon.png"/>
 
   <title>LiquidityPro</title>
+  <script>
+    fetch("/api/health").then(function (response) { return response.json(); }).then(function (health) {
+      function applyTitle() {
+        if (health && health.book_label) document.title = health.book_label + " · LiquidityPro";
+      }
+      applyTitle();
+      setInterval(applyTitle, 1500);
+    }).catch(function () {});
+  </script>
   <link rel="manifest" href="manifest.json">
   <script src="lightweight-charts.standalone.production.js"></script>
   <script src="chart_bridge.js"></script>
