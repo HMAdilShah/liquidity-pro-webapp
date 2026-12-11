@@ -2,6 +2,7 @@
 import { handle as handleApi } from "./lib/observer.js";
 
 const DB = "liquiditypro-alerts";
+let deskBook = "";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(self.skipWaiting());
@@ -103,7 +104,7 @@ function isReadyNow(alert, config) {
   if (!config.enabled.includes(alert.style)) return false;
   if (isWeekendPkt()) {
     if (!config.weekendSession) return false;
-    if (!["XAUUSD247", "BTCUSD", "ETHUSD", "SOLUSD"].includes(alert.instrument_id)) return false;
+    if (!["XAUUSD247", "BTCUSD", "ETHUSD"].includes(alert.instrument_id)) return false;
   }
   if (alert.action !== "BUY" && alert.action !== "SELL") return false;
   // Trailing SL/TP updates stay live for open trades past the ready window.
@@ -207,7 +208,7 @@ async function checkSignals() {
   }
   // Use the same full-universe board endpoint as Home. A separate /api/alerts
   // function duplicated the expensive scan and could exhaust serverless memory.
-  const response = await fetch(apiUrl("api/observer?style=all&trail=1&shadow=0"), { cache: "no-store" });
+  const response = await fetch(apiUrl("api/observer?style=all&trail=1&shadow=0&book=" + encodeURIComponent(deskBook || "")), { cache: "no-store" });
   if (!response.ok) return;
   const data = await response.json();
   await deliverAlerts(data);
@@ -339,6 +340,10 @@ async function runCheckSignals() {
 }
 
 self.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "book") {
+    deskBook = String(event.data.book || "");
+    return;
+  }
   if (event.data && event.data.type === "configure") {
     event.waitUntil(
       (async () => {

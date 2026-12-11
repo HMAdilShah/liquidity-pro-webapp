@@ -14,7 +14,7 @@
     This is a placeholder for base href that will be replaced by the value of
     the `--base-href` argument provided to `flutter build`.
   -->
-  <base href="/">
+  <base href="/liquidity-pro-webapp/">
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
@@ -30,6 +30,15 @@
   <link rel="icon" type="image/png" href="favicon.png"/>
 
   <title>LiquidityPro</title>
+  <script>
+    fetch("/api/health").then(function (response) { return response.json(); }).then(function (health) {
+      function applyTitle() {
+        if (health && health.book_label) document.title = health.book_label + " · LiquidityPro";
+      }
+      applyTitle();
+      setInterval(applyTitle, 1500);
+    }).catch(function () {});
+  </script>
   <link rel="manifest" href="manifest.json">
   <script src="lightweight-charts.standalone.production.js"></script>
   <script src="chart_bridge.js"></script>
@@ -121,9 +130,12 @@
           try { nodes[i].disconnect(); } catch (error) {}
         }
         window.liquidityAlerts._activeNodes = [];
-        // Block echo / SW re-fire for a short window after the user acknowledges.
-        window.liquidityAlerts._mutedUntil = Date.now() + 1500;
-        window.liquidityAlerts._lastSoundAt = Date.now();
+        var now = Date.now();
+        var played = window.liquidityAlerts._playedIds || {};
+        window.liquidityAlerts._playedIds = played;
+        Object.keys(played).forEach(function (id) { played[id] = now + 30 * 60 * 1000; });
+        window.liquidityAlerts._mutedUntil = now + 1500;
+        window.liquidityAlerts._lastSoundAt = now;
       },
       _playTone: function (choice) {
         var audio = window.liquidityAlerts._audio;
@@ -146,6 +158,11 @@
         }
         if (choice === "beep") {
           tone(880, 0, 0.13, "sine", 0.055);
+          return;
+        }
+        if (choice === "short") {
+          tone(988, 0, 0.09, "square", 0.2);
+          tone(1318, 0.13, 0.1, "square", 0.16);
           return;
         }
         if (choice === "bell") {
@@ -380,10 +397,15 @@
     // Browsers block AudioContext until a gesture — unlock on first tap/key.
     ["pointerdown", "keydown", "touchstart"].forEach(function (eventName) {
       window.addEventListener(eventName, function unlockOnce() {
+        if (window.liquidityAlerts && window.liquidityAlerts.stopSound) window.liquidityAlerts.stopSound();
         if (window.liquidityAlerts && window.liquidityAlerts.unlockAudio) window.liquidityAlerts.unlockAudio();
       }, { capture: true, passive: true });
     });
     if ("serviceWorker" in navigator) {
+      var deskBook = new URLSearchParams(location.search).get("book") || "";
+      navigator.serviceWorker.ready.then(function (registration) {
+        if (registration.active) registration.active.postMessage({ type: "book", book: deskBook });
+      }).catch(function () {});
       navigator.serviceWorker.addEventListener("message", function (event) {
         if (!event.data) return;
         if (event.data.type === "dismissed" && event.data.id) {

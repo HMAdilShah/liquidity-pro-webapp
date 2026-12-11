@@ -14,7 +14,7 @@
     This is a placeholder for base href that will be replaced by the value of
     the `--base-href` argument provided to `flutter build`.
   -->
-  <base href="/">
+  <base href="/liquidity-pro-webapp/">
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
@@ -130,9 +130,12 @@
           try { nodes[i].disconnect(); } catch (error) {}
         }
         window.liquidityAlerts._activeNodes = [];
-        // Block echo / SW re-fire for a short window after the user acknowledges.
-        window.liquidityAlerts._mutedUntil = Date.now() + 1500;
-        window.liquidityAlerts._lastSoundAt = Date.now();
+        var now = Date.now();
+        var played = window.liquidityAlerts._playedIds || {};
+        window.liquidityAlerts._playedIds = played;
+        Object.keys(played).forEach(function (id) { played[id] = now + 30 * 60 * 1000; });
+        window.liquidityAlerts._mutedUntil = now + 1500;
+        window.liquidityAlerts._lastSoundAt = now;
       },
       _playTone: function (choice) {
         var audio = window.liquidityAlerts._audio;
@@ -394,10 +397,15 @@
     // Browsers block AudioContext until a gesture — unlock on first tap/key.
     ["pointerdown", "keydown", "touchstart"].forEach(function (eventName) {
       window.addEventListener(eventName, function unlockOnce() {
+        if (window.liquidityAlerts && window.liquidityAlerts.stopSound) window.liquidityAlerts.stopSound();
         if (window.liquidityAlerts && window.liquidityAlerts.unlockAudio) window.liquidityAlerts.unlockAudio();
       }, { capture: true, passive: true });
     });
     if ("serviceWorker" in navigator) {
+      var deskBook = new URLSearchParams(location.search).get("book") || "";
+      navigator.serviceWorker.ready.then(function (registration) {
+        if (registration.active) registration.active.postMessage({ type: "book", book: deskBook });
+      }).catch(function () {});
       navigator.serviceWorker.addEventListener("message", function (event) {
         if (!event.data) return;
         if (event.data.type === "dismissed" && event.data.id) {
