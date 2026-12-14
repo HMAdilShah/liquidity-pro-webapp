@@ -1,0 +1,18 @@
+{
+    "id": "/liquidity-pro-webapp/focus/",
+    "name": "LiquidityPro Desk 1",
+    "short_name": "Desk 1",
+    "start_url": "/liquidity-pro-webapp/focus/",
+    "scope": "/liquidity-pro-webapp/focus/",
+    "display": "standalone",
+    "background_color": "#0B0E11",
+    "theme_color": "#E0B33A",
+    "description": "Gold, silver, copper, bitcoin, majors, gas, dollar, oil. Manual trading observer. No order is sent.",
+    "orientation": "any",
+    "icons": [
+        {"src": "../icons/desk-focus-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+        {"src": "../icons/desk-focus-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+        {"src": "../icons/desk-focus-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+        {"src": "../icons/desk-focus-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    ]
+}

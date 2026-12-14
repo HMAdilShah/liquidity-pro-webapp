@@ -1,0 +1,18 @@
+{
+    "id": "/liquidity-pro-webapp/wide1/",
+    "name": "LiquidityPro Desk 3",
+    "short_name": "Desk 3",
+    "start_url": "/liquidity-pro-webapp/wide1/",
+    "scope": "/liquidity-pro-webapp/wide1/",
+    "display": "standalone",
+    "background_color": "#0B0E11",
+    "theme_color": "#2EBF8A",
+    "description": "First half of the rest of the book. Manual trading observer. No order is sent.",
+    "orientation": "any",
+    "icons": [
+        {"src": "../icons/desk-wide1-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+        {"src": "../icons/desk-wide1-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+        {"src": "../icons/desk-wide1-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+        {"src": "../icons/desk-wide1-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    ]
+}

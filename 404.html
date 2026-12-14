@@ -31,13 +31,36 @@
 
   <title>LiquidityPro</title>
   <script>
-    fetch("/api/health").then(function (response) { return response.json(); }).then(function (health) {
+    window.__deskRedirecting = false;
+    (function () {
+      var path = location.pathname;
+      if (/\/(focus2|wide1|wide2|focus)\//.test(path)) return;
+      window.__deskRedirecting = true;
+      var book = (new URLSearchParams(location.search).get("book") || "focus").toLowerCase();
+      var map = { "1": "focus", focus: "focus", focus1: "focus", "2": "focus2", focus2: "focus2", "3": "wide1", wide1: "wide1", exotics: "wide1", "4": "wide2", wide2: "wide2", stocks: "wide2" };
+      var folder = map[book] || "focus";
+      var root = path.replace(/\/index\.html$/, "/");
+      if (!root.endsWith("/")) root += "/";
+      location.replace(root + folder + "/");
+    })();
+    if (window.__deskRedirecting) {
+      // The matching desk app opens next. Do not boot this shared page.
+    } else {
+    window.deskMatch = location.pathname.match(/\/(focus2|wide1|wide2|focus)\//);
+    var deskMatch = window.deskMatch;
+    window.deskBookName = deskMatch ? deskMatch[1] : (new URLSearchParams(location.search).get("book") || "focus");
+    var deskBookName = window.deskBookName;
+    if (deskMatch && !new URLSearchParams(location.search).get("book")) {
+      history.replaceState(null, "", location.pathname + "?book=" + deskBookName + location.hash);
+    }
+    fetch(new URL("api/health?book=" + encodeURIComponent(deskBookName), location.href)).then(function (response) { return response.json(); }).then(function (health) {
       function applyTitle() {
         if (health && health.book_label) document.title = health.book_label + " · LiquidityPro";
       }
       applyTitle();
       setInterval(applyTitle, 1500);
     }).catch(function () {});
+    }
   </script>
   <link rel="manifest" href="manifest.json">
   <script src="lightweight-charts.standalone.production.js"></script>
@@ -437,6 +460,7 @@
 
     // Wait for the API service worker before Flutter starts, so /api/* works on GitHub Pages.
     (async function boot() {
+      if (window.__deskRedirecting) return;
       if (!("serviceWorker" in navigator)) {
         loadFlutter();
         return;
@@ -449,7 +473,10 @@
             await regs[i].unregister();
           }
         }
-        var registration = await navigator.serviceWorker.register("sw.v24.js", { type: "module", scope: "./" });
+        var deskMatch = window.deskMatch;
+        var swScript = new URL("sw.v24.js", document.baseURI).toString();
+        var swScope = new URL("./", deskMatch ? location.href : document.baseURI).href;
+        var registration = await navigator.serviceWorker.register(swScript, { type: "module", scope: swScope });
         await navigator.serviceWorker.ready;
         var controller = navigator.serviceWorker.controller;
         var currentController = controller && controller.scriptURL.indexOf("sw.v24.js") !== -1;

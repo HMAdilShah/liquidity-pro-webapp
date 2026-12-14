@@ -148,6 +148,12 @@ async function mergeDismissed(idOrIds) {
   for (const id of ids) await write(db, "seen", id, Date.now() + 365 * 24 * 60 * 60 * 1000);
 }
 
+function scopeBook() {
+  const scope = String((self.registration && self.registration.scope) || "");
+  const match = scope.match(/\/(focus2|wide1|wide2|focus)\/?$/);
+  return match ? match[1] : "";
+}
+
 function apiUrl(path) {
   const clean = String(path || "").replace(/^\//, "");
   try {
@@ -208,7 +214,8 @@ async function checkSignals() {
   }
   // Use the same full-universe board endpoint as Home. A separate /api/alerts
   // function duplicated the expensive scan and could exhaust serverless memory.
-  const response = await fetch(apiUrl("api/observer?style=all&trail=1&shadow=0&book=" + encodeURIComponent(deskBook || "")), { cache: "no-store" });
+  const book = deskBook || scopeBook() || "focus";
+  const response = await fetch(apiUrl("api/observer?style=all&trail=1&shadow=0&book=" + encodeURIComponent(book)), { cache: "no-store" });
   if (!response.ok) return;
   const data = await response.json();
   await deliverAlerts(data);
