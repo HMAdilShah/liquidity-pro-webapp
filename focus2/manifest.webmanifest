@@ -7,7 +7,7 @@
     "display": "standalone",
     "background_color": "#0B0E11",
     "theme_color": "#4C8DFF",
-    "description": "US500, ETH, AUDNZD, nickel, AMD, INTC, NVDA, TSM, TSLA. Manual trading observer. No order is sent.",
+    "description": "Euro, pound, gas, dollar, oil, US500, ETH, AUDNZD, AMD, INTC, NVDA, TSM, TSLA. Manual trading observer. No order is sent.",
     "orientation": "any",
     "icons": [
         {"src": "../icons/desk-focus2-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
