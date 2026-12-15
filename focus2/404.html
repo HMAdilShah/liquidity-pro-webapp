@@ -458,7 +458,14 @@
       document.body.appendChild(script);
     }
 
-    // Wait for the API service worker before Flutter starts, so /api/* works on GitHub Pages.
+    function workerControlsThisDesk() {
+      var controller = navigator.serviceWorker && navigator.serviceWorker.controller;
+      return !!(controller && controller.scriptURL.indexOf("sw.v24.js") !== -1);
+    }
+
+    // GitHub has no price API. The service worker answers /api/ for this desk.
+    // Flutter must not start until that worker controls the page, or the
+    // request falls through and GitHub returns 404.
     (async function boot() {
       if (window.__deskRedirecting) return;
       if (!("serviceWorker" in navigator)) {
@@ -476,22 +483,42 @@
           var parent = swScope.indexOf(regs[i].scope) === 0 && regs[i].scope !== swScope;
           if (foreign || parent) await regs[i].unregister();
         }
-        var registration = await navigator.serviceWorker.register(swScript, { type: "module", scope: swScope });
+        var registration = await navigator.serviceWorker.register(swScript, { type: "module", scope: swScope, updateViaCache: "none" });
         await navigator.serviceWorker.ready;
-        var controller = navigator.serviceWorker.controller;
-        var currentController = controller && controller.scriptURL.indexOf("sw.v24.js") !== -1;
-        if (!currentController) {
-          if (!sessionStorage.getItem("liquiditypro-sw-v24")) {
-            sessionStorage.setItem("liquiditypro-sw-v24", "1");
+        if (!workerControlsThisDesk()) {
+          await new Promise(function (resolve) {
+            var timer = setTimeout(resolve, 4000);
+            navigator.serviceWorker.addEventListener("controllerchange", function () {
+              clearTimeout(timer);
+              resolve();
+            }, { once: true });
+          });
+        }
+        if (!workerControlsThisDesk()) {
+          var tries = Number(sessionStorage.getItem("liquiditypro-sw-v24") || "0");
+          if (tries < 2) {
+            sessionStorage.setItem("liquiditypro-sw-v24", String(tries + 1));
             location.reload();
             return;
           }
+          var note = document.createElement("p");
+          note.textContent = "The price worker did not start. Quit this desk and open it again.";
+          note.style.cssText = "margin:24px;font:16px sans-serif;";
+          document.body.appendChild(note);
+          return;
         }
+        sessionStorage.removeItem("liquiditypro-sw-v24");
         if (registration && registration.active) {
           if (window.liquidityAlerts && window.liquidityAlerts.forcePing) window.liquidityAlerts.forcePing();
           if (window.liquidityAlerts && window.liquidityAlerts.armCandleChecks) window.liquidityAlerts.armCandleChecks();
         }
-      } catch (error) {}
+      } catch (error) {
+        var failed = document.createElement("p");
+        failed.textContent = "The price worker did not start. Quit this desk and open it again.";
+        failed.style.cssText = "margin:24px;font:16px sans-serif;";
+        document.body.appendChild(failed);
+        return;
+      }
       loadFlutter();
     })();
   </script>
