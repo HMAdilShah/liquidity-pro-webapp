@@ -466,16 +466,16 @@
         return;
       }
       try {
-        var regs = await navigator.serviceWorker.getRegistrations();
-        for (var i = 0; i < regs.length; i += 1) {
-          var script = (regs[i].active && regs[i].active.scriptURL) || (regs[i].installing && regs[i].installing.scriptURL) || "";
-          if (script.indexOf("sw.v24.js") === -1) {
-            await regs[i].unregister();
-          }
-        }
         var deskMatch = window.deskMatch;
         var swScript = new URL("sw.v24.js", document.baseURI).toString();
         var swScope = new URL("./", deskMatch ? location.href : document.baseURI).href;
+        var regs = await navigator.serviceWorker.getRegistrations();
+        for (var i = 0; i < regs.length; i += 1) {
+          var script = (regs[i].active && regs[i].active.scriptURL) || (regs[i].installing && regs[i].installing.scriptURL) || "";
+          var foreign = script.indexOf("sw.v24.js") === -1;
+          var parent = swScope.indexOf(regs[i].scope) === 0 && regs[i].scope !== swScope;
+          if (foreign || parent) await regs[i].unregister();
+        }
         var registration = await navigator.serviceWorker.register(swScript, { type: "module", scope: swScope });
         await navigator.serviceWorker.ready;
         var controller = navigator.serviceWorker.controller;

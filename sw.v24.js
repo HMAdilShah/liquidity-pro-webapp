@@ -59,7 +59,7 @@ self.addEventListener("fetch", (event) => {
 
 function openStore() {
   return new Promise((resolve, reject) => {
-    const request = indexedDB.open(DB, 1);
+    const request = indexedDB.open(`liquiditypro-${scopeBook() || "root"}`, 1);
     request.onupgradeneeded = () => {
       const db = request.result;
       if (!db.objectStoreNames.contains("seen")) db.createObjectStore("seen");
@@ -104,7 +104,7 @@ function isReadyNow(alert, config) {
   if (!config.enabled.includes(alert.style)) return false;
   if (isWeekendPkt()) {
     if (!config.weekendSession) return false;
-    if (!["XAUUSD247", "BTCUSD", "ETHUSD"].includes(alert.instrument_id)) return false;
+    if (!["BTCUSD", "ETHUSD"].includes(alert.instrument_id)) return false;
   }
   if (alert.action !== "BUY" && alert.action !== "SELL") return false;
   // Trailing SL/TP updates stay live for open trades past the ready window.
@@ -119,8 +119,31 @@ function isReadyNow(alert, config) {
   return true;
 }
 
+function clientInThisDesk(client) {
+  const scope = String((self.registration && self.registration.scope) || "");
+  return Boolean(client && client.url && scope && client.url.startsWith(scope));
+}
+
+async function paintBadge(count) {
+  try {
+    if (!self.navigator || !self.navigator.setAppBadge) return;
+    if (count > 0) await self.navigator.setAppBadge(count);
+    else if (self.navigator.clearAppBadge) await self.navigator.clearAppBadge();
+  } catch (_) {}
+}
+
+function deskIcon() {
+  const book = scopeBook();
+  if (!book || !self.registration) return undefined;
+  try {
+    return new URL(`../icons/desk-${book}-192.png`, self.registration.scope).toString();
+  } catch (_) {
+    return undefined;
+  }
+}
+
 async function tellClientsSignal(sound, ids) {
-  const clients = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+  const clients = (await self.clients.matchAll({ type: "window", includeUncontrolled: true })).filter(clientInThisDesk);
   if (!clients.length || !ids || !ids.length) return;
   // The page queues this and plays only after the matching card frame.
   const payload = { type: "signal-due", sound: sound || "siren", ids };
@@ -214,7 +237,7 @@ async function checkSignals() {
   }
   // Use the same full-universe board endpoint as Home. A separate /api/alerts
   // function duplicated the expensive scan and could exhaust serverless memory.
-  const book = deskBook || scopeBook() || "focus";
+  const book = scopeBook() || deskBook || "focus";
   const response = await fetch(apiUrl("api/observer?style=all&trail=1&shadow=0&book=" + encodeURIComponent(book)), { cache: "no-store" });
   if (!response.ok) return;
   const data = await response.json();
@@ -222,6 +245,11 @@ async function checkSignals() {
 }
 
 async function deliverAlerts(data) {
+  const scoped = scopeBook();
+  if (scoped && data && data.pair_book && data.pair_book !== scoped) {
+    await paintBadge(0);
+    return;
+  }
   const alerts = alertsFromBoardRows(data.rows || data.trades || []);
   data.alerts = alerts;
   data.source = "orderBoard";
@@ -282,8 +310,11 @@ async function deliverAlerts(data) {
     const deskVisible = openWindows.some((client) => client.visibilityState === "visible");
     // The open desk plays the siren after the card paints. A hidden tab keeps the OS sound.
     await tellClientsSignal(sound, [alert.id]);
+    const icon = deskIcon();
     await self.registration.showNotification(`${title}${trust && !trailing ? ` · ${trust}` : ""}`, {
       body,
+      icon,
+      badge: icon,
       tag: alert.id,
       renotify: true,
       silent: deskVisible,
@@ -301,6 +332,7 @@ async function deliverAlerts(data) {
       if (id && !liveIds.has(id) && !dismissed.has(id)) await notice.close();
     }
   } catch (_) {}
+  await paintBadge(visible.length);
   // Drop stale seen markers that are no longer live and older than two days.
   try {
     const cutoff = Date.now() - 2 * 24 * 60 * 60 * 1000;
@@ -348,7 +380,9 @@ async function runCheckSignals() {
 
 self.addEventListener("message", (event) => {
   if (event.data && event.data.type === "book") {
-    deskBook = String(event.data.book || "");
+    const scoped = scopeBook();
+    const asked = String(event.data.book || "");
+    if (!scoped || asked === scoped) deskBook = asked;
     return;
   }
   if (event.data && event.data.type === "configure") {
@@ -372,6 +406,8 @@ self.addEventListener("message", (event) => {
     return;
   }
   if (event.data && event.data.type === "board" && event.data.board) {
+    const scoped = scopeBook();
+    if (scoped && event.data.board.pair_book && event.data.board.pair_book !== scoped) return;
     lastClientBoard = event.data.board;
     clientBoardAt = Date.now();
     event.waitUntil(deliverAlerts(lastClientBoard));
