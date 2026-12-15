@@ -1,5 +1,5 @@
 /* liquiditypro-sw v24 — Home board is the scan; in-tab sound waits for the card */
-import { handle as handleApi } from "./lib/observer.js";
+import { handle as handleApi, symbolBook } from "./lib/observer.js";
 
 const DB = "liquiditypro-alerts";
 let deskBook = "";
@@ -13,7 +13,7 @@ self.addEventListener("activate", (event) => {
     (async () => {
       const keys = await caches.keys();
       await Promise.all(keys.map((key) => caches.delete(key)));
-      await self.clients.claim();
+      if (scopeBook()) await self.clients.claim();
     })(),
   );
 });
@@ -27,6 +27,10 @@ function apiRequestFromEvent(event) {
   const url = new URL(event.request.url);
   const apiIndex = url.pathname.indexOf("/api/");
   const apiPath = url.pathname.slice(apiIndex);
+  const desk = (url.pathname.match(/\/(focus2|wide1|wide2|focus)(?=\/)/) || [])[1] || scopeBook();
+  if (desk && !url.searchParams.get("book") && !url.searchParams.get("pair_book")) {
+    url.searchParams.set("book", desk);
+  }
   return new Request(`${url.origin}${apiPath}${url.search}`, {
     method: event.request.method,
     headers: event.request.headers,
@@ -119,9 +123,15 @@ function isReadyNow(alert, config) {
   return true;
 }
 
+function deskFromUrl(value) {
+  const match = String(value || "").match(/\/(focus2|wide1|wide2|focus)(?=\/|$|\?)/);
+  return match ? match[1] : "";
+}
+
 function clientInThisDesk(client) {
-  const scope = String((self.registration && self.registration.scope) || "");
-  return Boolean(client && client.url && scope && client.url.startsWith(scope));
+  const mine = scopeBook();
+  if (!mine) return false;
+  return deskFromUrl(client && client.url) === mine;
 }
 
 async function paintBadge(count) {
@@ -146,7 +156,7 @@ async function tellClientsSignal(sound, ids) {
   const clients = (await self.clients.matchAll({ type: "window", includeUncontrolled: true })).filter(clientInThisDesk);
   if (!clients.length || !ids || !ids.length) return;
   // The page queues this and plays only after the matching card frame.
-  const payload = { type: "signal-due", sound: sound || "siren", ids };
+  const payload = { type: "signal-due", sound: sound || "siren", ids, book: scopeBook() };
   for (const client of clients) client.postMessage(payload);
 }
 
@@ -187,7 +197,7 @@ function apiUrl(path) {
 }
 
 async function publishWatchStatus(data, visibleCount, visibleAlerts = []) {
-  const clients = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+  const clients = (await self.clients.matchAll({ type: "window", includeUncontrolled: true })).filter(clientInThisDesk);
   const payload = {
     type: "watch-status",
     watching: true,
@@ -237,7 +247,8 @@ async function checkSignals() {
   }
   // Use the same full-universe board endpoint as Home. A separate /api/alerts
   // function duplicated the expensive scan and could exhaust serverless memory.
-  const book = scopeBook() || deskBook || "focus";
+  const book = scopeBook();
+  if (!book) return;
   const response = await fetch(apiUrl("api/observer?style=all&trail=1&shadow=0&book=" + encodeURIComponent(book)), { cache: "no-store" });
   if (!response.ok) return;
   const data = await response.json();
@@ -246,11 +257,16 @@ async function checkSignals() {
 
 async function deliverAlerts(data) {
   const scoped = scopeBook();
-  if (scoped && data && data.pair_book && data.pair_book !== scoped) {
+  if (!scoped) {
     await paintBadge(0);
     return;
   }
-  const alerts = alertsFromBoardRows(data.rows || data.trades || []);
+  if (data && data.pair_book && data.pair_book !== scoped) {
+    await paintBadge(0);
+    return;
+  }
+  const ownRows = (data.rows || data.trades || []).filter((row) => symbolBook(row && row.instrument_id) === scoped);
+  const alerts = alertsFromBoardRows(ownRows);
   data.alerts = alerts;
   data.source = "orderBoard";
   data.ready_count = alerts.length;
@@ -306,7 +322,7 @@ async function deliverAlerts(data) {
       ? `${side}. ${trailLabel}. New SL ${alert.manage_stop ?? alert.stop}${percent(alert.manage_stop ?? alert.stop, alert.entry)}  Next TP ${alert.manage_aim ?? alert.tp2 ?? alert.tp1}${percent(alert.manage_aim ?? alert.tp2 ?? alert.tp1, alert.entry)}`
       : `${side}. ${trustLine}Appeared ${alert.appeared_label || ""}. Entry ${alert.entry}  SL ${alert.stop}${percent(alert.stop, alert.entry)}  TP1 ${alert.tp1}${percent(alert.tp1, alert.entry)}  TP2 ${alert.tp2}${percent(alert.tp2, alert.entry)}  TP3 ${alert.tp3}${percent(alert.tp3, alert.entry)}`;
     const sound = config.sound || "siren";
-    const openWindows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+    const openWindows = (await self.clients.matchAll({ type: "window", includeUncontrolled: true })).filter(clientInThisDesk);
     const deskVisible = openWindows.some((client) => client.visibilityState === "visible");
     // The open desk plays the siren after the card paints. A hidden tab keeps the OS sound.
     await tellClientsSignal(sound, [alert.id]);
@@ -382,7 +398,7 @@ self.addEventListener("message", (event) => {
   if (event.data && event.data.type === "book") {
     const scoped = scopeBook();
     const asked = String(event.data.book || "");
-    if (!scoped || asked === scoped) deskBook = asked;
+    if (scoped && asked === scoped) deskBook = asked;
     return;
   }
   if (event.data && event.data.type === "configure") {
@@ -407,7 +423,8 @@ self.addEventListener("message", (event) => {
   }
   if (event.data && event.data.type === "board" && event.data.board) {
     const scoped = scopeBook();
-    if (scoped && event.data.board.pair_book && event.data.board.pair_book !== scoped) return;
+    if (!scoped) return;
+    if (event.data.board.pair_book && event.data.board.pair_book !== scoped) return;
     lastClientBoard = event.data.board;
     clientBoardAt = Date.now();
     event.waitUntil(deliverAlerts(lastClientBoard));
@@ -417,7 +434,7 @@ self.addEventListener("message", (event) => {
 });
 
 async function tellClientsDismissed(id) {
-  const clients = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+  const clients = (await self.clients.matchAll({ type: "window", includeUncontrolled: true })).filter(clientInThisDesk);
   for (const client of clients) {
     client.postMessage({ type: "dismissed", id });
   }
@@ -435,7 +452,7 @@ self.addEventListener("notificationclick", (event) => {
     (async () => {
       const id = event.notification.tag || (event.notification.data && event.notification.data.id);
       await silenceNotification(id);
-      const clients = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+      const clients = (await self.clients.matchAll({ type: "window", includeUncontrolled: true })).filter(clientInThisDesk);
       if (clients.length) {
         await clients[0].focus();
       } else {

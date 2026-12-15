@@ -425,7 +425,7 @@
       }, { capture: true, passive: true });
     });
     if ("serviceWorker" in navigator) {
-      var deskBook = new URLSearchParams(location.search).get("book") || "";
+      var deskBook = (location.pathname.match(/\/(focus2|wide1|wide2|focus)(?=\/|$)/) || [])[1] || new URLSearchParams(location.search).get("book") || "";
       navigator.serviceWorker.ready.then(function (registration) {
         if (registration.active) registration.active.postMessage({ type: "book", book: deskBook });
       }).catch(function () {});
@@ -443,6 +443,8 @@
           return;
         }
         if (event.data.type !== "play-alert" && event.data.type !== "signal-due") return;
+        var mine = (location.pathname.match(/\/(focus2|wide1|wide2|focus)(?=\/|$)/) || [])[1] || "";
+        if (event.data.book && mine && event.data.book !== mine) return;
         // The page plays only after the matching card frame. Never start audio here.
         var ids = event.data.ids || (event.data.id ? [event.data.id] : []);
         if (window.liquidityAlerts && window.liquidityAlerts.queueSignals) {
@@ -458,9 +460,12 @@
       document.body.appendChild(script);
     }
 
-    function workerControlsThisDesk() {
+    function workerControlsThisDesk(registration) {
       var controller = navigator.serviceWorker && navigator.serviceWorker.controller;
-      return !!(controller && controller.scriptURL.indexOf("sw.v24.js") !== -1);
+      var scope = registration && registration.scope || "";
+      var desk = (scope.match(/\/(focus2|wide1|wide2|focus)\/?$/) || [])[1] || "";
+      var wanted = window.deskMatch && window.deskMatch[1];
+      return !!(controller && registration && registration.active === controller && desk && desk === wanted);
     }
 
     // GitHub has no price API. The service worker answers /api/ for this desk.
@@ -481,11 +486,12 @@
           var script = (regs[i].active && regs[i].active.scriptURL) || (regs[i].installing && regs[i].installing.scriptURL) || "";
           var foreign = script.indexOf("sw.v24.js") === -1;
           var parent = swScope.indexOf(regs[i].scope) === 0 && regs[i].scope !== swScope;
-          if (foreign || parent) await regs[i].unregister();
+          var loose = !/\/(focus2|wide1|wide2|focus)\/?$/.test(regs[i].scope || "");
+          if (foreign || parent || loose) await regs[i].unregister();
         }
         var registration = await navigator.serviceWorker.register(swScript, { type: "module", scope: swScope, updateViaCache: "none" });
         await navigator.serviceWorker.ready;
-        if (!workerControlsThisDesk()) {
+        if (!workerControlsThisDesk(registration)) {
           await new Promise(function (resolve) {
             var timer = setTimeout(resolve, 4000);
             navigator.serviceWorker.addEventListener("controllerchange", function () {
@@ -494,7 +500,7 @@
             }, { once: true });
           });
         }
-        if (!workerControlsThisDesk()) {
+        if (!workerControlsThisDesk(registration)) {
           var tries = Number(sessionStorage.getItem("liquiditypro-sw-v24") || "0");
           if (tries < 2) {
             sessionStorage.setItem("liquiditypro-sw-v24", String(tries + 1));
