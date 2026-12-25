@@ -168,7 +168,7 @@ async function mergeDismissed(idOrIds) {
   if (!ids.length) return;
   const db = await openStore();
   const previous = (await read(db, "meta", "config")) || {
-    enabled: ["liquidity", "price", "swing", "breakout", "trendline", "position", "stoplevel", "smc"],
+    enabled: ["liquidity", "price", "swing", "breakout", "trendline", "position", "stoplevel", "smc", "flow"],
     weekendSession: true,
     sound: "siren",
     dismissed: [],
@@ -277,7 +277,7 @@ async function deliverAlerts(data) {
     : "Home scan is responding. No current setup clears the accuracy and timing gates.";
   const db = await openStore();
   const config = (await read(db, "meta", "config")) || {
-    enabled: ["liquidity", "price", "swing", "breakout", "trendline", "position", "stoplevel", "smc"],
+    enabled: ["liquidity", "price", "swing", "breakout", "trendline", "position", "stoplevel", "smc", "flow"],
     weekendSession: true,
     sound: "siren",
     dismissed: [],
@@ -288,7 +288,13 @@ async function deliverAlerts(data) {
     await write(db, "meta", "config", { ...config, dismissed: dismissedList });
   }
   const dismissed = new Set(dismissedList);
-  const visible = alerts.filter((alert) => isReadyNow(alert, config) && alert.id && !dismissed.has(alert.id));
+  const placedSides = new Set(Array.isArray(config.placedSides) ? config.placedSides : []);
+  const visible = alerts.filter((alert) => {
+    if (!isReadyNow(alert, config) || !alert.id || dismissed.has(alert.id)) return false;
+    const trailing = alert.manage_stage === "aim_be" || alert.manage_stage === "aim_tp3" || String(alert.id || "").includes(":trail:");
+    if (trailing) return true;
+    return !placedSides.has(`${alert.instrument_id}:${alert.action}`);
+  });
   await publishWatchStatus(data, visible.length, visible);
   await write(db, "meta", "lastCheck", {
     at: Date.now(),
@@ -325,7 +331,12 @@ async function deliverAlerts(data) {
     const openWindows = (await self.clients.matchAll({ type: "window", includeUncontrolled: true })).filter(clientInThisDesk);
     const deskVisible = openWindows.some((client) => client.visibilityState === "visible");
     // The open desk plays the siren after the card paints. A hidden tab keeps the OS sound.
-    await tellClientsSignal(sound, [alert.id]);
+    if (sound !== "mute") await tellClientsSignal(sound, [alert.id]);
+    // A browser cannot raise a minimized Mac window by itself. Ask the open desk to come forward;
+    // the notification click below is what macOS allows when the window is minimized.
+    for (const client of openWindows) {
+      try { await client.focus(); } catch (_) {}
+    }
     const icon = deskIcon();
     await self.registration.showNotification(`${title}${trust && !trailing ? ` · ${trust}` : ""}`, {
       body,
@@ -333,7 +344,7 @@ async function deliverAlerts(data) {
       badge: icon,
       tag: alert.id,
       renotify: true,
-      silent: deskVisible,
+      silent: deskVisible || sound === "mute",
       requireInteraction: true,
       timestamp: Date.now(),
       vibrate: [400, 100, 400, 100, 400, 100, 700, 160, 700, 160, 700],
@@ -411,7 +422,19 @@ self.addEventListener("message", (event) => {
           weekendSession: Boolean(event.data.weekendSession),
           sound: event.data.sound || "siren",
           dismissed: Array.isArray(previous.dismissed) ? previous.dismissed : [],
+          placedSides: Array.isArray(previous.placedSides) ? previous.placedSides : [],
         });
+      })(),
+    );
+    return;
+  }
+  if (event.data && event.data.type === "placed-sides") {
+    event.waitUntil(
+      (async () => {
+        const db = await openStore();
+        const previous = (await read(db, "meta", "config")) || {};
+        const sides = Array.isArray(event.data.sides) ? event.data.sides.filter(Boolean) : [];
+        await write(db, "meta", "config", { ...previous, placedSides: sides });
       })(),
     );
     return;
