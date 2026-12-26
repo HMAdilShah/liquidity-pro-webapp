@@ -168,7 +168,7 @@ async function mergeDismissed(idOrIds) {
   if (!ids.length) return;
   const db = await openStore();
   const previous = (await read(db, "meta", "config")) || {
-    enabled: ["liquidity", "price", "swing", "breakout", "trendline", "position", "stoplevel", "smc", "flow"],
+    enabled: ["liquidity", "price", "swing", "breakout", "trendline", "position", "stoplevel", "smc"],
     weekendSession: true,
     sound: "siren",
     dismissed: [],
@@ -277,7 +277,7 @@ async function deliverAlerts(data) {
     : "Home scan is responding. No current setup clears the accuracy and timing gates.";
   const db = await openStore();
   const config = (await read(db, "meta", "config")) || {
-    enabled: ["liquidity", "price", "swing", "breakout", "trendline", "position", "stoplevel", "smc", "flow"],
+    enabled: ["liquidity", "price", "swing", "breakout", "trendline", "position", "stoplevel", "smc"],
     weekendSession: true,
     sound: "siren",
     dismissed: [],
