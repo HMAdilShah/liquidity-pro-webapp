@@ -92,6 +92,72 @@ function write(db, store, key, value) {
   });
 }
 
+const FOUNDER_PUSH = "https://client-desk-ashen.vercel.app/api/founder/trade-signals";
+
+function priceText(value) {
+  const number = Number(value);
+  return Number.isFinite(number) && number > 0 ? String(number) : "";
+}
+
+function founderPayload(alert) {
+  const trailing = alert.manage_stage === "aim_be" || alert.manage_stage === "aim_tp3" || String(alert.id || "").includes(":trail:");
+  const signalKey = String(alert.id || "").replace(/:trail:.*$/, "").slice(0, 160);
+  const ticket = alert.ticket || alert;
+  const style = alert.style || "liquidity";
+  const stop = trailing ? (alert.manage_stop ?? alert.stop) : alert.stop;
+  const desk = scopeBook() || "";
+  const notes = [
+    desk ? `Desk ${desk}` : "",
+    alert.desk || style,
+    alert.trust_short || "",
+    trailing ? (alert.manage_stage === "aim_tp3" ? "UPDATE SL to TP1" : "UPDATE SL to break even") : "",
+    alert.plan || alert.message || "",
+    "Public print, not the Exness screen. You place the order. Nothing is sent to a broker.",
+  ].filter(Boolean).join(" · ").slice(0, 2000);
+  return {
+    signalKey,
+    symbol: alert.instrument_id,
+    category: style,
+    direction: alert.action,
+    timeframe: style === "position" ? "1D" : style === "stoplevel" || style === "smc" ? "4H" : "15m",
+    orderType: ticket.limit_entry ? "limit" : "market",
+    entry: priceText(alert.entry),
+    sl: priceText(stop),
+    tp1: priceText(alert.tp1) || null,
+    tp2: priceText(alert.tp2) || null,
+    tp3: priceText(alert.tp3) || null,
+    risk: "manual",
+    cancelIf: "Price has already reached TP1. This setup is too late to place.",
+    notes,
+    status: "pending",
+  };
+}
+
+async function pushFounderSignals(db, alerts) {
+  if (!scopeBook()) return;
+  const pushed = (await read(db, "meta", "founderPushed")) || {};
+  let changed = false;
+  for (const alert of alerts || []) {
+    const payload = founderPayload(alert);
+    if (!payload.signalKey || !payload.symbol || !payload.direction || !payload.entry || !payload.sl) continue;
+    const stamp = `${payload.signalKey}:${payload.sl}:${payload.tp1 || ""}:${payload.notes}`;
+    if (pushed[payload.signalKey] === stamp) continue;
+    try {
+      const response = await fetch(FOUNDER_PUSH, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!response.ok) continue;
+      pushed[payload.signalKey] = stamp;
+      changed = true;
+    } catch (_) {
+      // The desk keeps working if the founder dashboard is unreachable.
+    }
+  }
+  if (changed) await write(db, "meta", "founderPushed", pushed);
+}
+
 function percent(level, entry) {
   if (level == null || entry == null || !isFinite(level) || !isFinite(entry) || entry === 0) return "";
   const value = ((level - entry) / entry) * 100;
@@ -306,6 +372,7 @@ async function deliverAlerts(data) {
     // First open: remember current tickets without blasting old ones.
     for (const alert of visible) await write(db, "seen", alert.id, Date.now());
     await write(db, "meta", "seeded", true);
+    void pushFounderSignals(db, visible);
     return;
   }
   const nagMs = 12_000;
@@ -360,6 +427,8 @@ async function deliverAlerts(data) {
     }
   } catch (_) {}
   await paintBadge(visible.length);
+  // Push Ready tickets to the founder dashboard without holding the desk siren.
+  void pushFounderSignals(db, visible);
   // Drop stale seen markers that are no longer live and older than two days.
   try {
     const cutoff = Date.now() - 2 * 24 * 60 * 60 * 1000;
