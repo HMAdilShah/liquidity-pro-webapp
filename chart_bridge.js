@@ -36,6 +36,14 @@
         priceFormat: { type: "volume" },
         priceScaleId: "volume",
       });
+      el._lpTrendlineSeries = chart.addLineSeries({
+        color: "#e6b84d",
+        lineWidth: 2,
+        lineStyle: LightweightCharts.LineStyle.Dashed,
+        crosshairMarkerVisible: false,
+        lastValueVisible: false,
+        priceLineVisible: false,
+      });
       chart.priceScale("volume").applyOptions({ scaleMargins: { top: 0.82, bottom: 0 } });
       el._lpChart = chart;
       el._lpSeries = series;
@@ -59,13 +67,19 @@
       series.removePriceLine(priceLine);
     });
     el._lpLines = [];
+    var decision = payload.decision || {};
+    var levels = decision.levels || {};
+    var trendline = decision.trendline_line;
     var minP = Infinity;
     var maxP = -Infinity;
     bars.forEach(function (bar) {
       if (bar.low < minP) minP = bar.low;
       if (bar.high > maxP) maxP = bar.high;
     });
-    var pad = Math.max(maxP - minP, 0.0001) * 0.08;
+    if (trendline && isFinite(trendline.start_price) && isFinite(trendline.end_price)) {
+      minP = Math.min(minP, trendline.start_price, trendline.end_price);
+      maxP = Math.max(maxP, trendline.start_price, trendline.end_price);
+    }
     function tradeLine(price, color, title) {
       if (price === null || price === undefined || !isFinite(price)) return;
       if (price < minP) minP = price;
@@ -85,8 +99,28 @@
       var word = pct > 0 ? "Win" : pct < 0 ? "Loss" : "";
       return name + " " + word + " " + Math.abs(pct).toFixed(2) + "%";
     }
-    var decision = payload.decision || {};
-    var levels = decision.levels || {};
+    if (trendline && trendline.start_time && trendline.end_time &&
+        isFinite(trendline.start_price) && isFinite(trendline.end_price)) {
+      function chartTime(value) {
+        return typeof value === "number" ? Math.floor(value) : Math.floor(Date.parse(value) / 1000);
+      }
+      var startTime = chartTime(trendline.start_time);
+      var endTime = chartTime(trendline.end_time);
+      if (isFinite(startTime) && isFinite(endTime) && startTime < endTime) {
+        el._lpTrendlineSeries.applyOptions({
+          color: trendline.direction === "bullish" ? "#3dd68c" : "#ff5d73",
+          lineStyle: trendline.confirmed ? LightweightCharts.LineStyle.Solid : LightweightCharts.LineStyle.Dashed,
+        });
+        el._lpTrendlineSeries.setData([
+          { time: startTime, value: trendline.start_price },
+          { time: endTime, value: trendline.end_price },
+        ]);
+      } else {
+        el._lpTrendlineSeries.setData([]);
+      }
+    } else {
+      el._lpTrendlineSeries.setData([]);
+    }
     var entryPrice = levels.entry != null ? levels.entry : decision.entry;
     var stopPrice = levels.stop != null ? levels.stop : decision.stop;
     var tp1Price = levels.tp1 != null ? levels.tp1 : decision.tp1;
@@ -98,7 +132,23 @@
     tradeLine(tp1Price, "#3dd68c", moveLabel("TP1", tp1Price, entryPrice, action));
     tradeLine(tp2Price, "#7dcea0", moveLabel("TP2", tp2Price, entryPrice, action));
     tradeLine(tp3Price, "#5dade2", moveLabel("TP3", tp3Price, entryPrice, action));
-    series.setMarkers([]);
+    var markers = (decision.markers || []).map(function (marker) {
+      var time = typeof marker.time === "number"
+        ? Math.floor(marker.time / 1000)
+        : Math.floor(Date.parse(marker.time) / 1000);
+      if (!isFinite(time)) return null;
+      var bullish = marker.direction === "bullish";
+      var isBreak = marker.kind === "TRENDLINE_BREAK";
+      return {
+        time: time,
+        position: bullish ? "belowBar" : "aboveBar",
+        color: isBreak ? "#e6b84d" : bullish ? "#3dd68c" : "#ff5d73",
+        shape: isBreak ? "circle" : bullish ? "arrowUp" : "arrowDown",
+        text: isBreak ? "TL break" : bullish ? "BUY" : "SELL",
+      };
+    }).filter(Boolean).sort(function (a, b) { return a.time - b.time; });
+    series.setMarkers(markers);
+    var pad = Math.max(maxP - minP, 0.0001) * 0.08;
     series.applyOptions({
       autoscaleInfoProvider: function () {
         return { priceRange: { minValue: minP - pad, maxValue: maxP + pad } };
