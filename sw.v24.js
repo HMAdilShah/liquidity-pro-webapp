@@ -119,7 +119,7 @@ function founderPayload(alert) {
     symbol: alert.instrument_id,
     category: style,
     direction: alert.action,
-    timeframe: style === "position" ? "1D" : style === "stoplevel" || style === "smc" ? "4H" : "15m",
+    timeframe: style === "position" ? "1D" : style === "stoplevel" || style === "smc" ? "4H" : style === "trendline" ? (alert.timeframe || "15m") : "15m",
     orderType: ticket.limit_entry ? "limit" : "market",
     entry: priceText(alert.entry),
     sl: priceText(stop),
@@ -182,9 +182,15 @@ function isReadyNow(alert, config) {
   if (trailing) return true;
   const setup = Date.parse(alert.appeared_at || "");
   const position = alert.style === "position";
-  const closeMs = position ? 24 * 60 * 60 * 1000 : 15 * 60 * 1000;
+  const trendTf = String((config && config.trendlineTf) || alert.timeframe || "M15");
+  const trendClose = trendTf === "M5" ? 5 * 60 * 1000 : trendTf === "M30" ? 30 * 60 * 1000 : trendTf === "H1" ? 60 * 60 * 1000 : trendTf === "H4" ? 4 * 60 * 60 * 1000 : trendTf === "D1" ? 24 * 60 * 60 * 1000 : 15 * 60 * 1000;
+  const closeMs = position ? 24 * 60 * 60 * 1000 : alert.style === "trendline" ? trendClose : 15 * 60 * 1000;
   // Keep in sync with Home ready window so sirens and cards expire together.
-  const readyMs = position ? 3 * 24 * 60 * 60 * 1000 : 75 * 60 * 1000;
+  const readyMs = position || (alert.style === "trendline" && trendTf === "D1")
+    ? 3 * 24 * 60 * 60 * 1000
+    : alert.style === "trendline"
+      ? Math.max(75 * 60 * 1000, trendClose * 5)
+      : 75 * 60 * 1000;
   if (Number.isFinite(setup) && Date.now() - (setup + closeMs) > readyMs) return false;
   return true;
 }
@@ -315,7 +321,10 @@ async function checkSignals() {
   // function duplicated the expensive scan and could exhaust serverless memory.
   const book = scopeBook();
   if (!book) return;
-  const response = await fetch(apiUrl("api/observer?style=all&trail=1&shadow=0&book=" + encodeURIComponent(book)), { cache: "no-store" });
+  const dbForTf = await openStore();
+  const configForTf = (await read(dbForTf, "meta", "config")) || {};
+  const trendlineTf = encodeURIComponent(configForTf.trendlineTf || "M15");
+  const response = await fetch(apiUrl("api/observer?style=all&trail=1&shadow=0&tl_tf=" + trendlineTf + "&book=" + encodeURIComponent(book)), { cache: "no-store" });
   if (!response.ok) return;
   const data = await response.json();
   await deliverAlerts(data);
@@ -490,6 +499,7 @@ self.addEventListener("message", (event) => {
           enabled: Array.isArray(event.data.enabled) ? event.data.enabled : [],
           weekendSession: Boolean(event.data.weekendSession),
           sound: event.data.sound || "siren",
+          trendlineTf: event.data.trendlineTf || previous.trendlineTf || "M15",
           dismissed: Array.isArray(previous.dismissed) ? previous.dismissed : [],
           placedSides: Array.isArray(previous.placedSides) ? previous.placedSides : [],
         });

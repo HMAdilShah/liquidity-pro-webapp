@@ -247,12 +247,13 @@
       },
       _lastPing: 0,
       _candleTimer: null,
-      configure: function (enabled, weekendSession, sound) {
+      configure: function (enabled, weekendSession, sound, trendlineTf) {
         var message = {
           type: "configure",
           enabled: String(enabled || "").split(",").filter(Boolean),
           weekendSession: Boolean(weekendSession),
-          sound: String(sound || "siren")
+          sound: String(sound || "siren"),
+          trendlineTf: String(trendlineTf || "M15")
         };
         var controller = navigator.serviceWorker && navigator.serviceWorker.controller;
         if (controller) controller.postMessage(message);
