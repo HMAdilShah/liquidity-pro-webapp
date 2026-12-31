@@ -526,10 +526,15 @@ self.addEventListener("message", (event) => {
   if (event.data && event.data.type === "board" && event.data.board) {
     const scoped = scopeBook();
     if (!scoped) return;
+    if (!clientInThisDesk(event.source)) return;
     if (event.data.board.pair_book && event.data.board.pair_book !== scoped) return;
     lastClientBoard = event.data.board;
     clientBoardAt = Date.now();
-    event.waitUntil(deliverAlerts(lastClientBoard));
+    event.waitUntil((async () => {
+      const clients = (await self.clients.matchAll({ type: "window", includeUncontrolled: true })).filter(clientInThisDesk);
+      for (const client of clients) client.postMessage({ type: "board-snapshot", board: lastClientBoard });
+      await deliverAlerts(lastClientBoard);
+    })());
     return;
   }
   if (event.data && event.data.type === "check") event.waitUntil(runCheckSignals());

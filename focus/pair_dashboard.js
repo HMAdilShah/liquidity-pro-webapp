@@ -251,14 +251,6 @@
       });
       document.body.appendChild(toast);
       setTimeout(function () { if (toast.isConnected) toast.remove(); }, 16000);
-      if ("Notification" in window && Notification.permission === "granted") {
-        try {
-          new Notification("Ready · " + row.action + " " + row.instrument_id, {
-            body: "Entry " + row.entry + " · SL " + row.stop + " · TP1 " + row.tp1,
-            tag: String(row.style || "") + ":" + String(row.instrument_id || "") + ":" + String(row.action || ""),
-          });
-        } catch (_) {}
-      }
     }
 
     async function openSignal(pinned) {
@@ -289,7 +281,18 @@
       } catch (_) {}
     }
 
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.addEventListener("message", function (event) {
+        if (!event.data || event.data.type !== "board-snapshot" || !event.data.board) return;
+        if (event.data.board.pair_book && event.data.board.pair_book !== desk) return;
+        rows = (event.data.board.rows || event.data.board.trades || []).filter(function (row) {
+          return row && row.instrument_id && row.action !== "NO_TRADE";
+        });
+        renderLeft();
+        renderRight();
+      });
+    }
+
     refresh();
-    setInterval(refresh, 8000);
   }
 })();
